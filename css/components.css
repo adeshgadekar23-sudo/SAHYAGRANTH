@@ -420,3 +420,152 @@ body.sidebar-collapsed .left-sidebar {
   padding-top: 1.25rem;
   text-align: center;
 }
+/* ==========================================================================
+   PHASE 4: CATALOG FILTERS, STATUS BADGES, BOOK DETAILS & TOASTS
+   ========================================================================== */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 1.15rem;
+  background: var(--surface-glass);
+  border: var(--border-gold);
+  border-radius: var(--radius-md);
+}
+
+.filter-input,
+.filter-select {
+  width: 100%;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-gold);
+  background: rgba(14, 11, 8, 0.85);
+  color: var(--color-parchment);
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+}
+
+.filter-select option {
+  background: var(--color-deep-brown);
+}
+
+.catalog-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  font-size: 0.88rem;
+  color: var(--color-gold-bright);
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.45rem 0 0.7rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  border: 1px solid var(--color-gold-dim);
+  background: rgba(59, 36, 20, 0.55);
+  color: var(--color-parchment);
+}
+
+.badge-pd {
+  border-color: rgba(201, 162, 75, 0.7);
+  color: var(--color-gold-bright);
+}
+
+.badge-ref {
+  border-color: rgba(217, 115, 26, 0.65);
+  color: #F3B37A;
+}
+
+.book-summary-short {
+  font-size: 0.84rem;
+  margin-bottom: 0.85rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Book Details Layout */
+.details-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+}
+
+.details-table th,
+.details-table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid rgba(201, 162, 75, 0.18);
+  text-align: left;
+}
+
+.details-table th {
+  color: var(--color-gold);
+  width: 170px;
+  font-weight: 500;
+}
+
+.historical-note-box {
+  margin: 1.15rem 0;
+  padding: 0.95rem 1.1rem;
+  border-left: 3px solid var(--color-saffron);
+  background: rgba(217, 115, 26, 0.1);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.88rem;
+}
+
+.toast-banner {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 2500;
+  background: var(--color-deep-brown);
+  border: var(--border-gold-strong);
+  color: var(--color-gold-bright);
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-deep);
+  font-size: 0.88rem;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-banner.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .filter-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .details-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+}

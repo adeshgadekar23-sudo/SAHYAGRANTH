@@ -9,9 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
-<body data-page="education" data-section="Categories" data-title="Education">
+<body data-page="education" data-category="education" data-section="Categories" data-title="Education">
   <div id="app-navbar"></div>
   <div class="app-layout">
     <div id="app-sidebar"></div>
@@ -21,13 +22,28 @@
         <section class="page-hero">
           <span class="page-hero-tag">Categories</span>
           <h1>Education</h1>
-          <p>Landmark philosophies of learning, pedagogy, and lifelong intellectual growth.</p>
+          <p>Landmark philosophies of active learning, Montessori pedagogy, and intellectual growth.</p>
         </section>
-        <section class="glass-panel">
-          <h2>Page Shell Ready</h2>
-          <p style="margin-top: 0.6rem;">
-            This page is connected to the master design system and navigation shell. Its full interactive content will be populated in its dedicated build phase.
-          </p>
+
+        <section aria-label="Search and filter books">
+          <div class="filter-bar">
+            <input id="filter-search" class="filter-input" type="search" placeholder="Search title, author, or year..." aria-label="Search books" />
+            
+            <select id="filter-access" class="filter-select" aria-label="Filter by availability">
+              <option value="all">All Editions</option>
+              <option value="online">Read Online (Public Domain)</option>
+              <option value="available">Physical Copy Available</option>
+            </select>
+            <select id="filter-sort" class="filter-select" aria-label="Sort books">
+              <option value="title-asc">Sort: Title (A–Z)</option>
+              <option value="year-asc">Sort: Oldest First</option>
+              <option value="year-desc">Sort: Newest First</option>
+            </select>
+          </div>
+          <div class="catalog-meta">
+            <span id="catalog-count">Loading verified catalog...</span>
+          </div>
+          <div id="catalog-grid" class="book-grid"></div>
         </section>
       </main>
       <div id="app-footer"></div>
@@ -35,5 +51,8 @@
   </div>
   <script src="js/navigation.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/search.js"></script>
 </body>
 </html>

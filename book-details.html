@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body data-page="book-details" data-section="Explore Books" data-title="Book Details">
@@ -18,22 +19,15 @@
     <div class="app-main">
       <div id="app-breadcrumbs"></div>
       <main class="page-content">
-        <section class="page-hero">
-          <span class="page-hero-tag">Explore Books</span>
-          <h1>Book Details</h1>
-          <p>Bibliographic record, historical context, copyright status, borrowing availability, and reading options.</p>
-        </section>
-        <section class="glass-panel">
-          <h2>Page Shell Ready</h2>
-          <p style="margin-top: 0.6rem;">
-            This page is connected to the master design system and navigation shell. Its full interactive content will be populated in its dedicated build phase.
-          </p>
-        </section>
+        <div id="book-details-root"></div>
       </main>
       <div id="app-footer"></div>
     </div>
   </div>
   <script src="js/navigation.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/search.js"></script>
 </body>
 </html>
