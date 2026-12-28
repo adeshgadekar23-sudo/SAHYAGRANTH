@@ -419,3 +419,70 @@
     });
   }
 })();
+
+/* ==========================================================================
+   SAHYAGRANTH — MOBILE CATEGORY CHIP STRIP & BOTTOM TAB BAR
+   ========================================================================== */
+(function initMobileCommerceNav() {
+  "use strict";
+
+  const page = document.body.dataset.page || "home";
+  const active = (id) => (page === id ? "active" : "");
+
+  // 1. Inject Swipeable Category Chip Strip right inside .app-main (top)
+  const appMain = document.querySelector(".app-main");
+  if (appMain) {
+    const strip = document.createElement("nav");
+    strip.className = "mobile-cat-strip";
+    strip.setAttribute("aria-label", "Quick mobile categories");
+    strip.innerHTML = `
+      <a href="explore.html" class="mobile-chip ${active("explore")}">All 84 Books</a>
+      <a href="shivaji.html" class="mobile-chip ${active("shivaji")}">Shivaji Maharaj</a>
+      <a href="maratha-empire.html" class="mobile-chip ${active("maratha-empire")}">Maratha Empire</a>
+      <a href="indian-history.html" class="mobile-chip ${active("indian-history")}">Indian History</a>
+      <a href="psychology.html" class="mobile-chip ${active("psychology")}">Psychology</a>
+      <a href="money.html" class="mobile-chip ${active("money")}">Money &amp; Finance</a>
+      <a href="education.html" class="mobile-chip ${active("education")}">Education</a>
+      <a href="lifestyle.html" class="mobile-chip ${active("lifestyle")}">Lifestyle</a>
+      <a href="my-library.html" class="mobile-chip ${active("my-library")}">My Library</a>
+      <a href="admin.html" class="mobile-chip ${active("admin")}">Admin</a>
+    `;
+    appMain.prepend(strip);
+  }
+
+  // 2. Inject Fixed 5-Tab Bottom Navigation Bar
+  const bottomNav = document.createElement("nav");
+  bottomNav.className = "mobile-bottom-nav";
+  bottomNav.setAttribute("aria-label", "Mobile Bottom Navigation");
+  bottomNav.innerHTML = `
+    <a href="index.html" class="bottom-nav-item ${active("home")}">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="explore.html" class="bottom-nav-item ${active("explore")}">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Explore</span>
+    </a>
+    <button type="button" id="mobile-open-wings" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Wings</span>
+    </button>
+    <a href="reading-room.html" class="bottom-nav-item ${active("reading-room")}">
+      <svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5Z"/></svg>
+      <span>Reader</span>
+    </a>
+    <a href="dashboard.html" class="bottom-nav-item ${active("dashboard") || active("login") || active("admin")}">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+      <span>Account</span>
+    </a>
+  `;
+  document.body.appendChild(bottomNav);
+
+  // "Wings" tab opens the full collapsible sidebar drawer smoothly
+  const wingsBtn = document.getElementById("mobile-open-wings");
+  if (wingsBtn) {
+    wingsBtn.addEventListener("click", () => {
+      document.body.classList.toggle("sidebar-mobile-open");
+    });
+  }
+})();
