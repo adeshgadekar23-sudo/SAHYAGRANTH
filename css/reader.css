@@ -1,0 +1,347 @@
+/* ==========================================================================
+   SAHYAGRANTH — STUDIO-GRADE ONLINE READING ROOM (DEEP OVERHAUL)
+   High-contrast Midnight, Warm Sepia & Crisp Daylight themes + Drop-Caps
+   ========================================================================== */
+
+.reader-shell {
+  --reader-bg: #0D1424;
+  --reader-paper: #111A2E;
+  --reader-surface: #16223A;
+  --reader-text: #F8FAFC;
+  --reader-muted: #CBD5E1;
+  --reader-border: rgba(148, 163, 184, 0.22);
+  --reader-accent: #38BDF8;
+  --reader-highlight: rgba(56, 189, 248, 0.16);
+  --reader-font-size: 20px;
+  --reader-line-height: 1.85;
+
+  background: var(--reader-bg);
+  color: var(--reader-text);
+  border: 1px solid var(--reader-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+  animation: readerFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes readerFadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reader-shell[data-theme="sepia"] {
+  --reader-bg: #ECE3CE;
+  --reader-paper: #F6EFE0;
+  --reader-surface: #E5D9BF;
+  --reader-text: #1F1710;
+  --reader-muted: #4B3A29;
+  --reader-border: rgba(75, 58, 41, 0.25);
+  --reader-accent: #B45309;
+  --reader-highlight: rgba(180, 83, 9, 0.14);
+}
+
+.reader-shell[data-theme="light"] {
+  --reader-bg: #F1F5F9;
+  --reader-paper: #FFFFFF;
+  --reader-surface: #F8FAFC;
+  --reader-text: #0F172A;
+  --reader-muted: #334155;
+  --reader-border: #CBD5E1;
+  --reader-accent: #0284C7;
+  --reader-highlight: rgba(2, 132, 199, 0.12);
+}
+
+/* Sticky Modern Reader Toolbar */
+.reader-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--reader-surface);
+  border-bottom: 1px solid var(--reader-border);
+}
+
+.reader-controls-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.reader-btn,
+.reader-select {
+  padding: 0.45rem 0.78rem;
+  border-radius: 8px;
+  border: 1px solid var(--reader-border);
+  background: var(--reader-paper);
+  color: var(--reader-text);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.reader-btn:hover,
+.reader-btn[aria-pressed="true"] {
+  border-color: var(--reader-accent);
+  background: var(--reader-accent);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.reader-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.reader-select option {
+  background: var(--reader-paper);
+  color: var(--reader-text);
+}
+
+/* Progress Bar */
+.progress-track {
+  height: 4px;
+  background: rgba(148, 163, 184, 0.2);
+  width: 100%;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0284C7, #34D399, #F59E0B);
+  transition: width 0.35s ease;
+}
+
+/* Workspace */
+.reader-workspace {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  min-height: 72vh;
+}
+
+.reader-workspace.panel-hidden {
+  grid-template-columns: 1fr;
+}
+
+.reader-workspace.panel-hidden .reader-study-panel {
+  display: none;
+}
+
+/* Book-Paper Reading Surface */
+.reader-stage {
+  padding: 2.25rem 2.75rem;
+  max-width: 820px;
+  width: 100%;
+  margin: 1.5rem auto;
+  background: var(--reader-paper);
+  border: 1px solid var(--reader-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.16);
+  perspective: 1400px;
+}
+
+.reader-book-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid var(--reader-border);
+}
+
+.reader-mini-cover {
+  width: 72px;
+  height: 102px;
+  flex-shrink: 0;
+  border-radius: 3px 8px 8px 3px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: flex-end;
+  padding: 0.45rem;
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  box-shadow: 4px 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+.reader-book-header h1 {
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  color: var(--reader-text) !important;
+  margin-bottom: 0.25rem;
+}
+
+.reader-book-meta {
+  font-size: 0.86rem;
+  color: var(--reader-muted) !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+/* Fine-Book Prose & Drop Cap */
+.reader-page-card { transform-origin: left center; }
+.reader-page-card.flip-next { animation: pageFlipNext 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.reader-page-card.flip-prev { animation: pageFlipPrev 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes pageFlipNext {
+  0% { opacity: 0.2; transform: rotateY(-12deg) translateX(22px); }
+  100% { opacity: 1; transform: rotateY(0) translateX(0); }
+}
+
+@keyframes pageFlipPrev {
+  0% { opacity: 0.2; transform: rotateY(12deg) translateX(-22px); }
+  100% { opacity: 1; transform: rotateY(0) translateX(0); }
+}
+
+.reader-chapter-title {
+  font-family: var(--font-heading);
+  font-size: 1.32rem;
+  color: var(--reader-accent) !important;
+  margin-bottom: 1.2rem;
+}
+
+.reader-prose {
+  font-family: var(--font-reading);
+  font-size: var(--reader-font-size);
+  line-height: var(--reader-line-height);
+  color: var(--reader-text) !important;
+}
+
+.reader-prose p {
+  color: var(--reader-text) !important;
+  margin-bottom: 1.2em;
+}
+
+.reader-prose p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-reading);
+  font-size: 3.1em;
+  line-height: 0.82;
+  padding-right: 0.14em;
+  padding-top: 0.06em;
+  color: var(--reader-accent);
+  font-weight: 700;
+}
+
+.study-guide-box {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--reader-border);
+  background: var(--reader-highlight);
+}
+
+.study-guide-box h3 {
+  color: var(--reader-accent) !important;
+  margin-bottom: 0.65rem;
+}
+
+.study-guide-list {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--reader-text);
+  font-size: 0.94rem;
+}
+
+.reader-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--reader-border);
+}
+
+/* Study Panel */
+.reader-study-panel {
+  background: var(--reader-surface);
+  border-left: 1px solid var(--reader-border);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.study-section h3 {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--reader-accent) !important;
+  margin-bottom: 0.6rem;
+}
+
+.chapter-list,
+.saved-item-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.chapter-item-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--reader-text);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.chapter-item-btn:hover,
+.chapter-item-btn.active {
+  background: var(--reader-highlight);
+  border-color: var(--reader-accent);
+  font-weight: 600;
+}
+
+.study-card {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--reader-border);
+  background: var(--reader-paper);
+  color: var(--reader-text);
+  font-size: 0.84rem;
+}
+
+.study-textarea {
+  width: 100%;
+  min-height: 78px;
+  padding: 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--reader-border);
+  background: var(--reader-paper);
+  color: var(--reader-text);
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  resize: vertical;
+}
+
+.reader-shell:fullscreen {
+  border-radius: 0;
+  overflow-y: auto;
+}
+
+body.reduce-motion .reader-page-card.flip-next,
+body.reduce-motion .reader-page-card.flip-prev { animation: none; }
+
+@media (max-width: 960px) {
+  .reader-workspace { grid-template-columns: 1fr; }
+  .reader-study-panel { border-left: none; border-top: 1px solid var(--reader-border); max-height: none; }
+  .reader-stage { margin: 0; border-radius: 0; border-left: none; border-right: none; padding: 1.4rem 1.05rem; }
+}

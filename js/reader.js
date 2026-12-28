@@ -1,6 +1,6 @@
 /* ==========================================================================
-   THE GRAND CINEMATIC 3D LIBRARY — ONLINE READING ROOM ENGINE (PHASE 5)
-   Public-domain texts only, Themes, Page-Flip/Scroll, Bookmarks, Notes & Sync
+   SAHYAGRANTH — ONLINE READING ROOM ENGINE (12 MULTI-CHAPTER CLASSICS +
+   ORIGINAL COPYRIGHT-SAFE STUDY GUIDES + KEYBOARD PAGE TURNING)
    ========================================================================== */
 
 (function initReadingRoom() {
@@ -12,31 +12,132 @@
   const NOTES_KEY = "gcl_reader_notes_v1";
   const LAST_BOOK_KEY = "gcl_last_read_book_v1";
 
-  /* Verified Public-Domain Reading Editions (Representative Chapters) */
+  /* 12 Flagship Public-Domain Multi-Chapter Reading Editions */
   const PUBLIC_DOMAIN_TEXTS = {
     "shivaji-01": [
       {
-        title: "Chapter I — The Land and the People of Maharashtra",
+        title: "Chapter I — The Land and People of Maharashtra",
         paragraphs: [
-          "The rugged Sahyadri mountain chain rises abruptly from the Konkan coast and breaks the western Deccan into deep valleys, natural hill-fortresses, and narrow mountain passes. Across centuries, this geography fostered hardiness, self-reliance, and a strong sense of local community among the people of Maharashtra.",
-          "Jadunath Sarkar observes in his archival study that the hill forts—such as Torna, Rajgad, Raigad, Pratapgad, and Sinhagad—formed the strategic backbone of Swarajya. Unlike open plains where armies depended solely on massive camps, the Sahyadri ranges rewarded agility, discipline, and intimate knowledge of terrain.",
-          "In studying 17th-century records, historians cross-examine contemporary Marathi correspondence, Persian court chronicles, and European factory letters from Surat and Rajapur to separate verifiable dates from later folklore."
+          "The rugged Sahyadri mountain range rises steeply from the Konkan coast and breaks the western Deccan into deep valleys, natural hill-fortresses, and narrow passes. Across centuries, this geography forged resilience, simplicity, and civic solidarity among the people of Maharashtra.",
+          "Jadunath Sarkar notes in his archival study that hill forts—Torna, Rajgad, Raigad, Pratapgad, and Sinhagad—formed the strategic backbone of Swarajya. Unlike open plains where armies relied on vast slow camps, the Sahyadri terrain rewarded agility, discipline, and local intelligence.",
+          "When studying 17th-century events, historians cross-examine Marathi letters, Persian court chronicles, and European factory records from Surat and Rajapur to separate verifiable dates from later folklore."
         ]
       },
       {
-        title: "Chapter II — Early Training and the Vision of Swarajya",
+        title: "Chapter II — Early Mentorship and Swarajya",
         paragraphs: [
-          "Born at Shivneri Fort in 1630, Shivaji Maharaj spent his formative years in Pune under the close guidance of Rajmata Jijabai and the experienced administrator Dadoji Konddeo. From childhood he learned horsemanship, swordsmanship, revenue administration, and the great Indian epics.",
-          "By his mid-teens, Shivaji Maharaj began rallying the Mavale youth of the Maval valleys and securing neglected hill forts. Each fort was repaired, provisioned, and placed under a balanced three-officer command—the Havaldar, Sabnis, and Karkhanis—preventing concentrated abuse of power.",
-          "This institutional foresight distinguished Swarajya from a temporary military venture: governance, fair land assessment, and protection of cultivators stood at the center of his statecraft."
+          "Born at Shivneri Fort in 1630, Chhatrapati Shivaji Maharaj grew up in Pune under the close guidance of Rajmata Jijabai and administrator Dadoji Konddeo. He mastered horsemanship, martial discipline, revenue accounting, and classical Indian epics.",
+          "Rallying the Mavale youth of the western valleys, he repaired neglected hill forts and instituted a balanced three-officer command—the Havaldar, Sabnis, and Karkhanis—so no single officer could monopolize a fortress.",
+          "Fair land assessment, protection of cultivators, and strict military conduct distinguished Swarajya as an enduring civic institution."
         ]
       },
       {
-        title: "Chapter III — Ashta Pradhan Mandal and Maritime Vision",
+        title: "Chapter III — Ashta Pradhan Mandal and Naval Sovereignty",
         paragraphs: [
-          "At his coronation at Raigad Fort in June 1674, Chhatrapati Shivaji Maharaj formalized the Ashta Pradhan Mandal—a council of eight ministers with clearly defined portfolios spanning civil administration, finance, foreign affairs, justice, and military command.",
-          "Recognizing that sovereignty along the western coast required maritime strength, he commissioned coastal sea forts including Sindhudurg and Vijaydurg and built an indigenous naval fleet capable of guarding Konkan ports and trade.",
-          "For the complete unabridged 1919 public-domain edition, readers may also consult the verified Internet Archive link in the Book Details record."
+          "At his coronation at Raigad Fort in June 1674, Chhatrapati Shivaji Maharaj formalized the Ashta Pradhan Mandal—eight salaried ministers responsible for civil administration, finance, diplomacy, justice, and defense.",
+          "Recognizing that sovereignty on the western coast demanded sea power, he built coastal fortresses such as Sindhudurg and Vijaydurg and launched an indigenous naval fleet to safeguard Konkan ports and maritime trade."
+        ]
+      }
+    ],
+    "shivaji-07": [
+      {
+        title: "Part I — Duties of a Sovereign and Welfare of Subjects",
+        paragraphs: [
+          "Composed in 1715 by Ramachandra Pant Amatya—a senior minister who served directly under Chhatrapati Shivaji Maharaj—the Ajnapatra codifies the practical statecraft that built and preserved Swarajya.",
+          "The treatise emphasizes that the state exists for the security and prosperity of its people. Rulers must appoint officials strictly on merit, inspect revenue records personally, and protect farmers and merchants from arbitrary exactions."
+        ]
+      },
+      {
+        title: "Part II — Forts as the Essence of the Kingdom",
+        paragraphs: [
+          "Forts are declared the very essence of the realm: if the forts stand secure, the kingdom can weather any storm. The Ajnapatra details water cistern maintenance, granary reserves, secret escape routes, and forest preservation on fort slopes.",
+          "Equally remarkable is its dedicated chapter on the Navy: 'He who possesses a navy commands the sea.' Timber conservation for shipbuilding, fair wages for sailors, and clear rules of maritime engagement are laid down with crisp administrative precision."
+        ]
+      }
+    ],
+    "maratha-02": [
+      {
+        title: "Chapter I — The Institutional Roots of Maratha Power",
+        paragraphs: [
+          "Justice Mahadev Govind Ranade wrote Rise of the Maratha Power (1900) to challenge colonial narratives that portrayed Maratha expansion as accidental upheaval. Instead, Ranade demonstrated that it was a deep social, cultural, and administrative awakening.",
+          "Long before political unification, the Bhakti saints of Maharashtra—Dnyaneshwar, Namdev, Eknath, Tukaram, and Ramdas—elevated the Marathi language, softened social barriers, and fostered a shared ethical consciousness across rural and urban communities."
+        ]
+      },
+      {
+        title: "Chapter II — Civil Governance and Village Autonomy",
+        paragraphs: [
+          "Ranade highlights how village panchayats, transparent revenue records, and salaried central ministers created durable governance that survived decades of warfare.",
+          "By combining disciplined local administration with confederate diplomacy, Maratha institutions shaped the political map of 18th-century India."
+        ]
+      }
+    ],
+    "india-04": [
+      {
+        title: "Part I — The Economic Question in Colonial India",
+        paragraphs: [
+          "In Poverty and Un-British Rule in India (1901), Dadabhai Naoroji assembled decades of official British statistical tables to examine why a resource-rich subcontinent suffered recurring famines and deep rural poverty.",
+          "Naoroji formulated the famous Drain of Wealth thesis, documenting how unrequited transfers of tax revenue, administrative pensions, and trade surpluses flowed continuously from India to Britain without equivalent domestic capital return."
+        ]
+      },
+      {
+        title: "Part II — Accountability and Constitutional Reform",
+        paragraphs: [
+          "Rather than relying on rhetoric, Naoroji grounded his argument in verifiable public budgets, per-capita income calculations, and parliamentary inquiries—laying the intellectual foundation for India's modern economic nationalism."
+        ]
+      }
+    ],
+    "money-01": [
+      {
+        title: "Rule I — Don't Mistake Your Vocation",
+        paragraphs: [
+          "The safest plan, and the one most sure of success for the young man starting in life, is to select the vocation which is most congenial to his tastes. Unless a man enters upon the vocation intended for him by nature, and best suited to his peculiar genius, he cannot succeed.",
+          "P.T. Barnum reminds readers that genuine interest fuels the patience required to master a craft, whereas chasing money in an unsuitable field leads to burnout and mediocrity."
+        ]
+      },
+      {
+        title: "Rule II — Avoid Debt and Persevere",
+        paragraphs: [
+          "Young men starting in life should avoid running into debt. There is scarcely anything that drags a person down like debt. Money is in some respects like fire: it is a very excellent servant but a terrible master.",
+          "Combine integrity, careful bookkeeping, and relentless consistency—never letting a temporary setback break your discipline."
+        ]
+      }
+    ],
+    "money-03": [
+      {
+        title: "Book I, Chapter I — Of the Division of Labour",
+        paragraphs: [
+          "The greatest improvement in the productive powers of labour, and the greater part of the skill, dexterity, and judgment with which it is anywhere directed, or applied, seem to have been the effects of the division of labour.",
+          "Adam Smith illustrates this with the famous pin-making workshop: when one worker performs every task alone, output is tiny; when specialized artisans coordinate each step, daily production multiplies dramatically."
+        ]
+      },
+      {
+        title: "Book I, Chapter II — Exchange and Specialization",
+        paragraphs: [
+          "Specialization arises naturally from humanity's capacity to trade and cooperate. Because individuals can exchange surplus skill for goods made by others, every community benefits from encouraging talent, fair markets, and reliable institutions."
+        ]
+      }
+    ],
+    "money-04": [
+      {
+        title: "Poor Richard's Maxims on Industry and Frugality",
+        paragraphs: [
+          "Early to bed, and early to rise, makes a man healthy, wealthy, and wise. Sloth makes all things difficult, but industry all easy; and he that riseth late must trot all day, and shall scarce overtake his business at night.",
+          "Beware of little expenses; a small leak will sink a great ship. An investment in knowledge pays the best interest. Combine steady diligence with thoughtful frugality, and independence follows naturally."
+        ]
+      }
+    ],
+    "edu-01": [
+      {
+        title: "Chapter I — Education as a Necessity of Life",
+        paragraphs: [
+          "John Dewey begins Democracy and Education (1916) by framing learning not merely as memorizing textbooks for exams, but as the living process through which a society renews its knowledge, curiosity, and shared values.",
+          "True education engages students actively with real problems—connecting laboratory experiments, craft, reading, and civic dialogue so understanding becomes lived capability."
+        ]
+      },
+      {
+        title: "Chapter II — Learning Through Inquiry",
+        paragraphs: [
+          "A democratic society depends on citizens who can evaluate evidence, question assumptions respectfully, and collaborate across differences. Schools succeed best when they cultivate reflective thinking rather than passive compliance."
         ]
       }
     ],
@@ -44,24 +145,23 @@
       {
         title: "Chapter I — Thought and Character",
         paragraphs: [
-          "The aphorism, 'As a man thinketh in his heart so is he,' not only embraces the whole of a man's being, but is so comprehensive as to reach out to every condition and circumstance of his life. A man is literally what he thinks, his character being the complete sum of all his thoughts.",
-          "As the plant springs from, and could not be without, the seed, so every act of a man springs from the hidden seeds of thought, and could not have appeared without them. Act is the blossom of thought, and joy and suffering are its fruits.",
-          "Man is made or unmade by himself; in the armory of thought he forges the weapons by which he destroys himself; he also fashions the tools with which he builds for himself heavenly mansions of joy and strength and peace."
+          "The aphorism, 'As a man thinketh in his heart so is he,' embraces the whole of a person's being. Every act springs from the hidden seeds of thought, and character is the complete sum of repeated thoughts and choices.",
+          "In the armory of thought we forge either the habits that weaken us or the tools with which we build strength, clarity, and peace."
         ]
       },
       {
         title: "Chapter II — Thought and Purpose",
         paragraphs: [
-          "Until thought is linked with purpose there is no intelligent accomplishment. With the majority the bark of thought is allowed to drift upon the ocean of life. Aimlessness is a vice, and such drifting must not continue for him who would steer clear of catastrophe and destruction.",
-          "A man should conceive of a legitimate purpose in his heart, and set out to accomplish it. He should make this purpose the centralizing point of his thoughts, and devote himself steadily to its fulfillment.",
-          "Even if he fails again and again to accomplish his purpose, the strength of character gained will be the measure of his true success, and this will form a new starting-point for future power and triumph."
+          "Until thought is linked with purpose there is no intelligent accomplishment. Conceive a clear, worthy purpose, make it the centralizing point of your daily effort, and let each obstacle sharpen your discipline."
         ]
-      },
+      }
+    ],
+    "life-03": [
       {
-        title: "Chapter III — Serenity",
+        title: "Chapter II — Where I Lived, and What I Lived For",
         paragraphs: [
-          "Calmness of mind is one of the beautiful jewels of wisdom. It is the result of long and patient effort in self-control. Its presence is an indication of ripened experience, and of a more than ordinary knowledge of the laws and operations of thought.",
-          "The strong, calm man is always loved and revered. He is like a shade-giving tree in a thirsty land, or a sheltering rock in a storm. Keep your hand firmly upon the helm of thought, and learn to master every passing storm."
+          "I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived.",
+          "Simplicity, simplicity, simplicity! Henry David Thoreau urges readers to strip away noisy distractions, keep their accounts honest, and wake up fully to the present morning."
         ]
       }
     ],
@@ -69,71 +169,119 @@
       {
         title: "Book II — Morning Reflections on Duty",
         paragraphs: [
-          "Begin the morning by saying to thyself, I shall meet with the busy-body, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil.",
-          "Remember how long thou hast been putting off these things, and how often thou hast received an opportunity from the gods, and yet dost not use it. Let every action be performed as if it were the last of thy life, free from all carelessness and hypocrisy.",
-          "Through not observing what is in the mind of another a man has seldom been seen to be unhappy; but those who do not observe the movements of their own minds must of necessity be unhappy."
+          "Begin the morning by reminding yourself that you will meet interference, ingratitude, and impatience—yet none of these can harm your inner integrity unless you surrender your own judgment.",
+          "Perform every action carefully and justly, free from complaint or vanity, as though your focus right now truly mattered."
         ]
       },
       {
         title: "Book IV — The Inner Citadel",
         paragraphs: [
-          "Men seek retreats for themselves, houses in the country, sea-shores, and mountains; and thou too art wont to desire such things very much. Nowhere either with more quiet or more freedom from trouble does a man retire than into his own soul.",
-          "Take away thy opinion, and then there is taken away the complaint, 'I have been harmed.' Take away the complaint, 'I have been harmed,' and the harm is taken away.",
-          "The universe is transformation: life is opinion. Keep thy mind steady, act with justice toward others, and accept with grace whatever is outside thy control."
+          "People seek retreats in the mountains or by the sea, yet nowhere can a person retire with greater quiet and freedom from trouble than into their own well-ordered mind. Renew yourself there briefly and return ready for your work."
         ]
       }
     ],
     "psych-01": [
       {
-        title: "Chapter IV — Habit (Public Domain Excerpt)",
+        title: "Chapter IV — Habit",
         paragraphs: [
-          "Habit is thus the enormous fly-wheel of society, its most precious conservative agent. It alone is what keeps us all within the bounds of ordinance, and saves the children of fortune from the envious uprisings of the poor.",
-          "William James explains that in launching a new habit or breaking an old one, we must act with as strong and decided an initiative as possible, and never suffer an exception to occur till the new habit is securely rooted in our life.",
-          "Seize the very first possible opportunity to act on every resolution you make, and on every emotional prompting you may experience in the direction of the habits you aspire to gain."
+          "Habit is the enormous fly-wheel of society, its most precious conservative agent. William James advises launching every new habit with as strong and decided an initiative as possible, and never allowing an exception until the new routine is firmly rooted.",
+          "Seize the very first opportunity to act on every resolution you form; character is built through small, daily acts of follow-through."
         ]
       },
       {
         title: "Chapter XI — Attention",
         paragraphs: [
-          "Everyone knows what attention is. It is the taking possession by the mind, in clear and vivid form, of one out of what seem several simultaneously possible objects or trains of thought. Focalization, concentration, of consciousness are of its essence.",
-          "It implies withdrawal from some things in order to deal effectively with others. The faculty of voluntarily bringing back a wandering attention, over and over again, is the very root of judgment, character, and will."
-        ]
-      }
-    ],
-    "money-04": [
-      {
-        title: "Poor Richard's Advice on Industry and Frugality",
-        paragraphs: [
-          "Early to bed, and early to rise, makes a man healthy, wealthy, and wise. Sloth makes all things difficult, but industry all easy; and he that riseth late must trot all day, and shall scarce overtake his business at night.",
-          "Beware of little expenses; a small leak will sink a great ship. Silks and satins, scarlet and velvets, put out the kitchen fire. Buy what thou hast no need of, and ere long thou shalt sell thy necessaries.",
-          "An investment in knowledge pays the best interest. Combine steady diligence with careful frugality, and independence follows naturally."
+          "Everyone knows what attention is: it is taking possession by the mind, in clear and vivid form, of one object or train of thought out of several possible ones. Voluntarily bringing back a wandering attention, over and over again, is the very root of judgment and will."
         ]
       }
     ]
   };
 
-  function getChaptersForBook(book) {
-    if (PUBLIC_DOMAIN_TEXTS[book.id]) {
-      return PUBLIC_DOMAIN_TEXTS[book.id];
+  /* 100% Legal Original Study Guides for Copyrighted Modern Reference Books */
+  const COPYRIGHTED_STUDY_GUIDES = {
+    "shivaji-09": {
+      focus: "Archival Biography Grounded Strictly in Contemporary 17th-Century Documents",
+      themes: [
+        "Methodological rigor: relies on contemporary Marathi, Persian, English, Dutch, and Portuguese primary records rather than later legends.",
+        "Detailed reconstruction of administrative appointments, fort logistics, and diplomatic treaties with Bijapur and the Mughals.",
+        "Clarifies chronology of key milestones from Pune's early administration to the 1674 Raigad coronation."
+      ]
+    },
+    "shivaji-10": {
+      focus: "Concise Overview of Chhatrapati Shivaji Maharaj's Leadership & Governance",
+      themes: [
+        "Accessible introduction to Shivaji Maharaj's military mobility, intelligence network, and ethical governance.",
+        "Highlights cultural patronage, linguistic renewal (Rajyavyavaharakosha), and religious tolerance in state administration.",
+        "Published by National Book Trust as a crisp reference for students and general readers."
+      ]
+    },
+    "maratha-08": {
+      focus: "Maritime Architecture, Shipbuilding & Coastal Defense",
+      themes: [
+        "Documents Maratha ship classes (Gurabs, Galbats, Pals) engineered specifically for shallow Konkan creeks and coastal maneuvering.",
+        "Analyzes Admiral Kanhoji Angre's naval strategy and the sea fort network spanning Vijaydurg, Sindhudurg, and Kolaba.",
+        "Examines merchant shipping and maritime trade regulations along India's western coast."
+      ]
+    },
+    "maratha-09": {
+      focus: "Modern Institutional History of the Maratha State (1600–1818)",
+      themes: [
+        "Traces how the Marathas transitioned from a regional Sahyadri polity into an 18th-century pan-Indian fiscal-military network.",
+        "Explores revenue collection, banking houses (sahukars), and administrative decentralization across confederacy centers.",
+        "Places the Maratha Empire within wider South Asian and global early-modern state formation."
+      ]
+    },
+    "maratha-10": {
+      focus: "Cavalry Mobility & Strategic Expansion Under Peshwa Bajirao I",
+      themes: [
+        "Examines Peshwa Bajirao I's rapid cavalry logistics and decisive campaigns across Malwa, Bundelkhand, and Gujarat.",
+        "Discusses the political shift of administrative gravity toward Pune and the rise of Shinde, Holkar, and Gaekwad leadership."
+      ]
+    },
+    "maratha-12": {
+      focus: "Administrative & Military Recovery After 1761",
+      themes: [
+        "Studies how Peshwa Madhavrao I restored fiscal stability, judicial order, and northern prestige within a decade after Panipat.",
+        "Evaluates internal diplomacy in Pune alongside southern campaigns against Mysore and the Nizam."
+      ]
+    },
+    "india-05": {
+      focus: "Civilizational Reflections Written at Ahmednagar Fort (1942–1946)",
+      themes: [
+        "Traces cultural continuity across the Indus Valley, Vedic philosophy, classical empires, and medieval synthesis.",
+        "Analyzes the economic and psychological impact of British colonialism and the vision of a modern constitutional republic."
+      ]
+    },
+    "india-06": {
+      focus: "Comprehensive Survey of Pre-Medieval Indian Civilization",
+      themes: [
+        "Covers Harappan urban planning, Mauryan & Gupta statecraft, classical Sanskrit/Tamil literature, mathematics, and architecture.",
+        "Widely used by university students for its balanced synthesis of archaeology, epigraphy, and cultural history."
+      ]
     }
+  };
+
+  function getChaptersForBook(book) {
+    if (PUBLIC_DOMAIN_TEXTS[book.id]) return PUBLIC_DOMAIN_TEXTS[book.id];
     return [
       {
-        title: "Archival Reading Overview",
+        title: "Verified Public-Domain Reading Brief",
         paragraphs: [
-          `${book.title} (${book.year}) by ${book.author} is cataloged in our ${book.categoryLabel} wing under ${book.copyrightStatus} status.`,
+          `${book.title} (${book.year}) by ${book.author} is cataloged in SAHYAGRANTH's ${book.categoryLabel} wing under ${book.copyrightStatus} status.`,
           book.summary,
-          book.historicalNote || "Verified public-domain edition. Reading online does not consume a physical library copy.",
-          "To read the complete unabridged historical volume hosted by Project Gutenberg or the Internet Archive, use the Verified Archive Edition button below."
-        ]
-      },
-      {
-        title: "Study & Reading Guide",
-        paragraphs: [
-          "Use the Study Panel on the right to record personal reading notes, save bookmarks, or highlight key passages as you study this volume.",
-          "Your reading progress and notes are saved locally in your browser so you can continue right where you left off from My Library or the Reading Room."
+          book.historicalNote || "Verified public-domain edition. Reading online never consumes a physical library copy.",
+          "Click 'Open Full Verified Archive Edition' below to read the complete, unabridged free text hosted by Project Gutenberg or the Internet Archive."
         ]
       }
     ];
+  }
+
+  function estimateReadMins(chapters) {
+    const words = chapters.reduce(
+      (sum, ch) => sum + ch.paragraphs.join(" ").split(/\s+/).length,
+      0
+    );
+    return Math.max(1, Math.round(words / 180));
   }
 
   function escapeHTML(str) {
@@ -160,7 +308,7 @@
       theme: "dark",
       fontSize: 20,
       lineHeight: 1.85,
-      mode: "page" // "page" or "scroll"
+      mode: "page"
     });
 
     const bookSelect = document.getElementById("reader-book-select");
@@ -175,9 +323,18 @@
     const panelToggleBtn = document.getElementById("reader-panel-btn");
     const workspace = document.getElementById("reader-workspace");
 
-    // Populate book switcher with public-domain books
-    bookSelect.innerHTML = publicBooks
-      .map((b) => `<option value="${escapeHTML(b.id)}">${escapeHTML(b.title)} — ${escapeHTML(b.author)}</option>`)
+    // Put the 12 multi-chapter books at the top of the switcher
+    const sortedForSelect = [...books].sort((a, b) => {
+      const aRich = PUBLIC_DOMAIN_TEXTS[a.id] ? 1 : 0;
+      const bRich = PUBLIC_DOMAIN_TEXTS[b.id] ? 1 : 0;
+      return bRich - aRich || a.title.localeCompare(b.title);
+    });
+
+    bookSelect.innerHTML = sortedForSelect
+      .map((b) => {
+        const tag = PUBLIC_DOMAIN_TEXTS[b.id] ? "★ " : b.readOnline ? "" : "[Study Guide] ";
+        return `<option value="${escapeHTML(b.id)}">${tag}${escapeHTML(b.title)} — ${escapeHTML(b.author)}</option>`;
+      })
       .join("");
 
     let currentChapterIndex = 0;
@@ -203,7 +360,6 @@
       window.GCLStorage.writeJSON(PROGRESS_KEY, progressMap);
       localStorage.setItem(LAST_BOOK_KEY, bookId);
 
-      // Record in Reading History for My Library
       const history = window.GCLStorage.readJSON(window.GCLStorage.KEYS.history, []);
       const filtered = history.filter((h) => h.bookId !== bookId);
       filtered.unshift({ bookId, percent, lastRead: new Date().toISOString().slice(0, 10) });
@@ -216,7 +372,6 @@
     }
 
     function renderStudyPanel(chapters) {
-      // Chapters list
       const chapterList = document.getElementById("reader-chapter-list");
       chapterList.innerHTML = chapters
         .map(
@@ -229,7 +384,6 @@
         )
         .join("");
 
-      // Bookmarks
       const allBookmarks = window.GCLStorage.readJSON(BOOKMARKS_KEY, {});
       const bookMarks = allBookmarks[currentBook.id] || [];
       const bmList = document.getElementById("reader-bookmarks-list");
@@ -245,9 +399,8 @@
             </li>`
             )
             .join("")
-        : `<li style="font-size:0.82rem; color:var(--reader-muted);">No bookmarks saved for this book yet.</li>`;
+        : `<li style="font-size:0.84rem; color:var(--reader-muted);">No bookmarks saved yet.</li>`;
 
-      // Notes & Highlights
       const allNotes = window.GCLStorage.readJSON(NOTES_KEY, {});
       const bookNotes = allNotes[currentBook.id] || [];
       const notesList = document.getElementById("reader-notes-list");
@@ -256,46 +409,68 @@
             .map(
               (n, i) => `
             <li class="study-card">
-              <div style="font-size:0.72rem; color:var(--color-saffron); margin-bottom:0.25rem;">
+              <div style="font-size:0.74rem; color:var(--reader-accent); font-weight:600; margin-bottom:0.25rem;">
                 ${n.type === "highlight" ? "Highlight" : "Note"} • ${escapeHTML(n.date)}
               </div>
-              <div style="margin-bottom:0.4rem;">${escapeHTML(n.text)}</div>
+              <div style="margin-bottom:0.45rem;">${escapeHTML(n.text)}</div>
               <button type="button" class="reader-btn" data-note-del="${i}">Delete</button>
             </li>`
             )
             .join("")
-        : `<li style="font-size:0.82rem; color:var(--reader-muted);">Add a personal note or select text and click Highlight.</li>`;
+        : `<li style="font-size:0.84rem; color:var(--reader-muted);">Select text and click Highlight, or save a study note above.</li>`;
     }
 
     function renderBook(flipDirection = "") {
       const stage = document.getElementById("reader-stage");
-      document.title = `${currentBook.title} — Online Reading Room`;
+      document.title = `${currentBook.title} — SAHYAGRANTH Reading Room`;
+      bookSelect.value = currentBook.id;
 
-      // Strict copyright guard
+      // Copyrighted modern book -> Render 100% Legal Original Study Guide
       if (!currentBook.readOnline) {
+        const guide = COPYRIGHTED_STUDY_GUIDES[currentBook.id] || {
+          focus: "Original Research Overview & Bibliographic Study Guide",
+          themes: [
+            currentBook.summary,
+            "Use the official reference link below to locate a licensed library or bookstore edition."
+          ]
+        };
+
         stage.innerHTML = `
           <div class="reader-book-header">
             <div class="reader-mini-cover ${escapeHTML(currentBook.theme)}">${escapeHTML(currentBook.categoryLabel)}</div>
             <div>
               <h1>${escapeHTML(currentBook.title)}</h1>
-              <div class="reader-book-meta">${escapeHTML(currentBook.author)} • ${currentBook.year} • ${escapeHTML(currentBook.copyrightStatus)}</div>
+              <div class="reader-book-meta">
+                <span>${escapeHTML(currentBook.author)}</span> • <span>${currentBook.year}</span>
+                • <span class="badge badge-ref">Original Study Guide (Copyright-Safe)</span>
+              </div>
             </div>
           </div>
-          <div class="historical-note-box">
-            <strong>Copyright Respect Notice:</strong> This modern work is protected by copyright, so full text is not hosted here.
-            You may read our original summary below or open the legitimate external library reference link.
+
+          <p class="reader-prose">${escapeHTML(currentBook.summary)}</p>
+
+          <div class="study-guide-box">
+            <h3>Original Study Guide: ${escapeHTML(guide.focus)}</h3>
+            <ul class="study-guide-list">
+              ${guide.themes.map((t) => `<li>${escapeHTML(t)}</li>`).join("")}
+            </ul>
+            <p style="font-size:0.82rem; margin-top:0.9rem; color:var(--reader-muted);">
+              <strong>Copyright Notice:</strong> Full text of this modern publication is protected by copyright and is not hosted on SAHYAGRANTH. This study guide is independently written for educational orientation.
+            </p>
           </div>
-          <p class="reader-prose" style="margin-top:1rem;">${escapeHTML(currentBook.summary)}</p>
+
           <div style="margin-top:1.5rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
-            <a href="${escapeHTML(currentBook.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-glow">Open Legitimate Reference</a>
+            <a href="${escapeHTML(currentBook.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-glow">Open Official Library Reference &rarr;</a>
             <a href="book-details.html?id=${encodeURIComponent(currentBook.id)}" class="btn">Back to Book Details</a>
           </div>
         `;
+        saveProgress(currentBook.id, 0, 1);
+        renderStudyPanel([{ title: "Original Study Guide" }]);
         return;
       }
 
-      bookSelect.value = currentBook.id;
       const chapters = getChaptersForBook(currentBook);
+      const mins = estimateReadMins(chapters);
       if (currentChapterIndex >= chapters.length) currentChapterIndex = 0;
 
       let bodyHTML = "";
@@ -323,7 +498,7 @@
           </article>
           <div class="reader-pager">
             <button id="prev-ch-btn" class="reader-btn" type="button" ${currentChapterIndex === 0 ? "disabled" : ""}>&larr; Previous</button>
-            <span style="font-size:0.85rem; color:var(--reader-muted);">Section ${currentChapterIndex + 1} of ${chapters.length}</span>
+            <span style="font-size:0.85rem; color:var(--reader-muted);">Chapter ${currentChapterIndex + 1} of ${chapters.length} (Use &larr; / &rarr; keys)</span>
             <button id="next-ch-btn" class="reader-btn" type="button" ${currentChapterIndex >= chapters.length - 1 ? "disabled" : ""}>Next &rarr;</button>
           </div>
         `;
@@ -335,17 +510,18 @@
           <div>
             <h1>${escapeHTML(currentBook.title)}</h1>
             <div class="reader-book-meta">
-              ${escapeHTML(currentBook.author)} • ${currentBook.year} • ${escapeHTML(currentBook.copyrightStatus)}
+              <span>${escapeHTML(currentBook.author)}</span> • <span>${currentBook.year}</span>
+              • <span>~${mins} min read</span>
               • <span id="reader-progress-label"></span>
             </div>
           </div>
         </div>
         ${bodyHTML}
         <div style="margin-top:1.75rem; display:flex; flex-wrap:wrap; gap:0.65rem;">
-          <a href="${escapeHTML(currentBook.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="reader-btn" style="text-decoration:none;">
+          <a href="${escapeHTML(currentBook.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-glow btn-sm" style="flex:0 1 auto;">
             Open Full Verified Archive Edition &rarr;
           </a>
-          <a href="book-details.html?id=${encodeURIComponent(currentBook.id)}" class="reader-btn" style="text-decoration:none;">
+          <a href="book-details.html?id=${encodeURIComponent(currentBook.id)}" class="btn btn-sm" style="flex:0 1 auto;">
             Book Details
           </a>
         </div>
@@ -356,31 +532,32 @@
 
       const prevBtn = document.getElementById("prev-ch-btn");
       const nextBtn = document.getElementById("next-ch-btn");
-      if (prevBtn) {
-        prevBtn.addEventListener("click", () => {
-          if (currentChapterIndex > 0) {
-            currentChapterIndex -= 1;
-            renderBook("prev");
-          }
-        });
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener("click", () => {
-          if (currentChapterIndex < chapters.length - 1) {
-            currentChapterIndex += 1;
-            renderBook("next");
-          }
-        });
+      if (prevBtn) prevBtn.addEventListener("click", () => turnPage(-1));
+      if (nextBtn) nextBtn.addEventListener("click", () => turnPage(1));
+    }
+
+    function turnPage(delta) {
+      if (!currentBook.readOnline || prefs.mode !== "page") return;
+      const chapters = getChaptersForBook(currentBook);
+      const nextIdx = currentChapterIndex + delta;
+      if (nextIdx >= 0 && nextIdx < chapters.length) {
+        currentChapterIndex = nextIdx;
+        renderBook(delta > 0 ? "next" : "prev");
       }
     }
 
-    // Restore last chapter for the active book
+    // Keyboard Left/Right Arrow Page Turning
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (e.key === "ArrowRight") turnPage(1);
+      if (e.key === "ArrowLeft") turnPage(-1);
+    });
+
     const progressMap = window.GCLStorage.readJSON(PROGRESS_KEY, {});
     if (progressMap[currentBook.id]) {
       currentChapterIndex = progressMap[currentBook.id].chapterIndex || 0;
     }
 
-    // Toolbar Event Listeners
     bookSelect.addEventListener("change", () => {
       currentBook = window.GCLStorage.getBookById(bookSelect.value) || publicBooks[0];
       const saved = window.GCLStorage.readJSON(PROGRESS_KEY, {})[currentBook.id];
@@ -388,43 +565,18 @@
       renderBook();
     });
 
-    themeSelect.addEventListener("change", () => {
-      prefs.theme = themeSelect.value;
-      applyPrefs();
-    });
-
-    spacingSelect.addEventListener("change", () => {
-      prefs.lineHeight = parseFloat(spacingSelect.value);
-      applyPrefs();
-    });
-
-    fontDecBtn.addEventListener("click", () => {
-      prefs.fontSize = Math.max(15, prefs.fontSize - 2);
-      applyPrefs();
-    });
-
-    fontIncBtn.addEventListener("click", () => {
-      prefs.fontSize = Math.min(30, prefs.fontSize + 2);
-      applyPrefs();
-    });
-
-    modeToggleBtn.addEventListener("click", () => {
-      prefs.mode = prefs.mode === "page" ? "scroll" : "page";
-      applyPrefs();
-      renderBook();
-    });
-
+    themeSelect.addEventListener("change", () => { prefs.theme = themeSelect.value; applyPrefs(); });
+    spacingSelect.addEventListener("change", () => { prefs.lineHeight = parseFloat(spacingSelect.value); applyPrefs(); });
+    fontDecBtn.addEventListener("click", () => { prefs.fontSize = Math.max(15, prefs.fontSize - 2); applyPrefs(); });
+    fontIncBtn.addEventListener("click", () => { prefs.fontSize = Math.min(30, prefs.fontSize + 2); applyPrefs(); });
+    modeToggleBtn.addEventListener("click", () => { prefs.mode = prefs.mode === "page" ? "scroll" : "page"; applyPrefs(); renderBook(); });
     panelToggleBtn.addEventListener("click", () => {
       const hidden = workspace.classList.toggle("panel-hidden");
       panelToggleBtn.setAttribute("aria-pressed", String(!hidden));
     });
-
     fullscreenBtn.addEventListener("click", () => {
-      if (!document.fullscreenElement) {
-        shell.requestFullscreen?.().catch(() => {});
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
+      if (!document.fullscreenElement) shell.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
     });
 
     bookmarkBtn.addEventListener("click", () => {
@@ -443,7 +595,7 @@
     highlightBtn.addEventListener("click", () => {
       const selected = window.getSelection()?.toString().trim();
       if (!selected) {
-        alert("Select a sentence or phrase in the reading area first, then click Highlight.");
+        alert("Select a sentence in the reading area first, then click Highlight.");
         return;
       }
       const allNotes = window.GCLStorage.readJSON(NOTES_KEY, {});
@@ -454,7 +606,6 @@
       renderStudyPanel(getChaptersForBook(currentBook));
     });
 
-    // Notes Form
     document.getElementById("reader-note-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const textarea = document.getElementById("reader-note-input");
@@ -469,20 +620,11 @@
       renderStudyPanel(getChaptersForBook(currentBook));
     });
 
-    // Study Panel Click Delegation (Jump chapters, delete bookmarks/notes)
     document.getElementById("reader-study-panel").addEventListener("click", (e) => {
       const chBtn = e.target.closest("[data-ch-idx]");
-      if (chBtn) {
-        currentChapterIndex = parseInt(chBtn.dataset.chIdx, 10);
-        renderBook("next");
-        return;
-      }
+      if (chBtn) { currentChapterIndex = parseInt(chBtn.dataset.chIdx, 10); renderBook("next"); return; }
       const bmJump = e.target.closest("[data-bm-jump]");
-      if (bmJump) {
-        currentChapterIndex = parseInt(bmJump.dataset.bmJump, 10);
-        renderBook();
-        return;
-      }
+      if (bmJump) { currentChapterIndex = parseInt(bmJump.dataset.bmJump, 10); renderBook(); return; }
       const bmDel = e.target.closest("[data-bm-del]");
       if (bmDel) {
         const all = window.GCLStorage.readJSON(BOOKMARKS_KEY, {});

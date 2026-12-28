@@ -196,7 +196,7 @@
 
       const readAction = book.readOnline
         ? `<a href="reading-room.html?id=${encodeURIComponent(book.id)}" class="btn btn-glow">Read Online</a>`
-        : `<span class="badge badge-ref">Copyrighted — Full text not hosted</span>`;
+        : `<span class="badge badge-ref">Open Original Study Guide in Reader</span>`;
 
       const related = window.GCLStorage.getAllBooks()
         .filter((b) => b.category === book.category && b.id !== book.id)
