@@ -1,0 +1,512 @@
+/* ==========================================================================
+   THE GRAND CINEMATIC 3D LIBRARY — CINEMATIC ANIMATIONS & 3D EFFECTS (PHASE 3)
+   Pure CSS3 Keyframes, 3D Bookshelves, Dust Particles, Timeline & Glows
+   ========================================================================== */
+
+/* 1. PREMIUM LOADING CURTAIN */
+.library-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: radial-gradient(circle at center, #26160C 0%, #0E0B08 75%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.library-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-emblem {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  color: var(--color-gold-bright);
+  box-shadow: 0 0 30px rgba(201, 162, 75, 0.35);
+  animation: emblemPulse 1.6s ease-in-out infinite;
+}
+
+.loader-text {
+  font-family: var(--font-heading);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--color-gold);
+}
+
+@keyframes emblemPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 22px rgba(201, 162, 75, 0.28); }
+  50% { transform: scale(1.07); box-shadow: 0 0 42px rgba(217, 115, 26, 0.55); }
+}
+
+/* 2. GRAND 3D LIBRARY HERO & LAYERED PARALLAX */
+.cinematic-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: var(--border-gold-strong);
+  padding: 4.5rem 2.25rem 3.5rem;
+  margin-bottom: 3rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(229, 193, 108, 0.24), transparent 55%),
+    radial-gradient(circle at 18% 80%, rgba(217, 115, 26, 0.20), transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(201, 162, 75, 0.16), transparent 45%),
+    linear-gradient(180deg, #1F130B 0%, #140C07 55%, #0E0B08 100%);
+  box-shadow: var(--shadow-deep), inset 0 0 80px rgba(0, 0, 0, 0.8);
+  text-align: center;
+}
+
+.hero-arches {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 110px,
+      rgba(201, 162, 75, 0.16) 110px,
+      rgba(201, 162, 75, 0.16) 114px
+    ),
+    radial-gradient(circle at 50% 15%, rgba(201, 162, 75, 0.22) 0%, transparent 62%);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.dust-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dust-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #F1E6CF 0%, #C9A24B 60%, transparent 100%);
+  opacity: 0;
+  animation: dustFloat linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes dustFloat {
+  0% { transform: translate3d(0, 20px, 0) scale(0.7); opacity: 0; }
+  20% { opacity: 0.75; }
+  80% { opacity: 0.55; }
+  100% { transform: translate3d(24px, -140px, 0) scale(1.1); opacity: 0; }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.animated-gold-title {
+  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+  background: linear-gradient(110deg, #C9A24B 0%, #F1E6CF 32%, #E5C16C 50%, #D9731A 75%, #C9A24B 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 7s linear infinite;
+  margin: 0.75rem 0 1rem;
+}
+
+@keyframes goldShimmer {
+  to { background-position: 220% center; }
+}
+
+.hero-search-form {
+  display: flex;
+  gap: 0.6rem;
+  max-width: 620px;
+  margin: 1.75rem auto 1.5rem;
+  padding: 0.45rem;
+  background: rgba(14, 11, 8, 0.85);
+  border: var(--border-gold-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+.hero-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--color-parchment);
+  font-family: var(--font-ui);
+  font-size: 0.96rem;
+  padding: 0.65rem 0.85rem;
+}
+
+.hero-search-input::placeholder {
+  color: var(--color-parchment-muted);
+  opacity: 0.75;
+}
+
+.hero-search-input:focus {
+  outline: none;
+}
+
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #C9A24B 0%, #D9731A 100%);
+  color: #0E0B08;
+  font-weight: 600;
+  border: 1px solid #F1E6CF;
+  box-shadow: 0 0 22px rgba(201, 162, 75, 0.35);
+}
+
+.btn-glow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.65s ease;
+}
+
+.btn-glow:hover::after {
+  left: 150%;
+}
+
+/* 3. SECTION ENTRANCE ANIMATIONS */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 4. 3D BOOKSHELF & INTERACTIVE BOOK CARDS */
+.carousel-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.bookshelf-row {
+  display: flex;
+  gap: 1.75rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 1.5rem 0.5rem 2.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold) var(--color-deep-brown);
+}
+
+.bookshelf-ledge {
+  height: 16px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #5A3820 0%, #3B2414 45%, #1A100A 100%);
+  border-top: 1px solid rgba(201, 162, 75, 0.45);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.85);
+  margin-top: -1rem;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.75rem;
+}
+
+.book-card-3d {
+  flex: 0 0 230px;
+  perspective: 1100px;
+}
+
+.book-card-inner {
+  position: relative;
+  background: linear-gradient(160deg, rgba(59, 36, 20, 0.72) 0%, rgba(18, 12, 8, 0.96) 100%);
+  border: var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.book-card-inner::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 35%, rgba(229, 193, 108, 0.16) 50%, transparent 65%);
+  transform: translateX(-100%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.book-card-3d:hover .book-card-inner {
+  border-color: var(--color-gold-bright);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 24px rgba(201, 162, 75, 0.25);
+}
+
+.book-card-3d:hover .book-card-inner::before {
+  transform: translateX(100%);
+}
+
+.mini-book-stage {
+  perspective: 900px;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.mini-book {
+  position: relative;
+  width: 145px;
+  height: 205px;
+  transform-style: preserve-3d;
+  transform: rotateY(-14deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-card-3d:hover .mini-book {
+  transform: rotateY(-30deg) translateY(-4px);
+}
+
+.mini-book-pages {
+  position: absolute;
+  inset: 4px 3px 4px 8px;
+  background: linear-gradient(90deg, #D9CAA8 0%, #F1E6CF 60%, #E3D4B4 100%);
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.25);
+}
+
+.mini-book-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 8px 8px 3px;
+  border: 1.5px solid var(--color-gold);
+  padding: 0.9rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.65), 8px 10px 22px rgba(0, 0, 0, 0.75);
+}
+
+.book-card-3d:hover .mini-book-front {
+  transform: rotateY(-22deg);
+}
+
+.cover-theme-history { background: linear-gradient(150deg, #5C2812 0%, #241008 100%); }
+.cover-theme-psych   { background: linear-gradient(150deg, #2D2238 0%, #140E1A 100%); }
+.cover-theme-finance { background: linear-gradient(150deg, #1E3326 0%, #0D1711 100%); }
+.cover-theme-edu     { background: linear-gradient(150deg, #2A3142 0%, #10141C 100%); }
+.cover-theme-life    { background: linear-gradient(150deg, #4A341C 0%, #1A120A 100%); }
+
+.book-meta-tag {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-saffron);
+}
+
+.book-card-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--color-gold-bright);
+  margin: 0.35rem 0 0.2rem;
+}
+
+.book-card-author {
+  font-size: 0.84rem;
+  color: var(--color-parchment-muted);
+  margin-bottom: 0.85rem;
+}
+
+.book-card-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-sm {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+  flex: 1;
+  text-decoration: none;
+}
+
+/* 5. ANIMATED CATEGORY CARDS */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.4rem;
+  border-radius: var(--radius-md);
+  border: var(--border-gold);
+  background: linear-gradient(145deg, rgba(59, 36, 20, 0.55) 0%, rgba(14, 11, 8, 0.92) 100%);
+  text-decoration: none;
+  transition: transform var(--transition-smooth), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-gold-bright);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+.category-card-accent {
+  border-color: rgba(217, 115, 26, 0.6);
+  background: linear-gradient(145deg, rgba(105, 48, 16, 0.55) 0%, rgba(18, 11, 8, 0.95) 100%);
+}
+
+/* 6. ANIMATED HISTORICAL TIMELINE */
+.timeline {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-saffron), var(--color-gold), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-gold);
+  background: rgba(26, 16, 10, 0.78);
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.62rem;
+  top: 1.25rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-gold-bright);
+  box-shadow: 0 0 12px rgba(217, 115, 26, 0.8);
+}
+
+.timeline-year {
+  font-family: var(--font-heading);
+  color: var(--color-saffron);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* 7. FEATURED AUTHORS & DISCOVER RECOMMENDER */
+.author-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.15rem;
+}
+
+.author-card {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  border: var(--border-gold);
+  background: var(--surface-card);
+}
+
+.author-initials {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold);
+  background: var(--color-walnut);
+  color: var(--color-gold-bright);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.mood-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.recommendation-result {
+  padding: 1.25rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-saffron);
+  background: rgba(14, 11, 8, 0.7);
+}
+
+/* 8. REDUCE MOTION & LOW GRAPHICS SAFEGUARDS */
+body.reduce-motion .library-loader,
+body.low-graphics .library-loader {
+  display: none;
+}
+
+body.reduce-motion [data-reveal],
+body.low-graphics [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+body.reduce-motion .dust-layer,
+body.low-graphics .dust-layer {
+  display: none;
+}
+
+body.low-graphics .mini-book,
+body.low-graphics .book-card-3d:hover .mini-book,
+body.low-graphics .book-card-3d:hover .mini-book-front {
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .cinematic-hero {
+    padding: 2.75rem 1.25rem 2.25rem;
+  }
+  .hero-search-form {
+    flex-direction: column;
+  }
+}
