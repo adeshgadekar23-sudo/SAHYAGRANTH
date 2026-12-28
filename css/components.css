@@ -1,0 +1,422 @@
+/* ==========================================================================
+   THE GRAND CINEMATIC 3D LIBRARY — UI COMPONENTS (PHASE 2)
+   Navbar, Collapsible Sidebar, Breadcrumbs, Settings Modal, Footer
+   ========================================================================== */
+
+:root {
+  --navbar-height: 70px;
+  --sidebar-width: 265px;
+}
+
+/* 1. APP SHELL LAYOUT (TOP NAVBAR + LEFT SIDEBAR + MAIN CONTENT) */
+.app-layout {
+  display: flex;
+  min-height: calc(100vh - var(--navbar-height));
+  padding-top: var(--navbar-height);
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0; /* Prevents flex overflow */
+  margin-left: var(--sidebar-width);
+  transition: margin-left var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+}
+
+body.sidebar-collapsed .app-main {
+  margin-left: 0;
+}
+
+.page-content {
+  flex: 1;
+  padding: 1.5rem 2rem 3rem;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* 2. TOP NAVIGATION BAR */
+.top-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.25rem;
+  background: rgba(14, 11, 8, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: var(--border-gold);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: var(--border-gold);
+  background: rgba(59, 36, 20, 0.55);
+  color: var(--color-gold-bright);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.icon-btn:hover {
+  background: var(--color-walnut);
+  border-color: var(--color-gold-bright);
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--color-gold-bright);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.brand-crest {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold);
+  background: radial-gradient(circle, var(--color-walnut) 0%, var(--color-near-black) 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  color: var(--color-gold-bright);
+}
+
+/* Main Nav Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.nav-links a,
+.nav-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.72rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-parchment);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.nav-links a:hover,
+.nav-dropdown-btn:hover,
+.nav-links a.active {
+  color: var(--color-gold-bright);
+  background: rgba(201, 162, 75, 0.12);
+  border-color: var(--color-gold-dim);
+}
+
+/* Categories Dropdown */
+.nav-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 220px;
+  list-style: none;
+  padding: 0.5rem;
+  background: rgba(20, 13, 9, 0.98);
+  border: var(--border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-deep);
+  display: none;
+  z-index: 1100;
+}
+
+.nav-dropdown.open .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Language Selector */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lang-select {
+  background: rgba(59, 36, 20, 0.65);
+  color: var(--color-parchment);
+  border: var(--border-gold);
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.65rem;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.lang-select option {
+  background: var(--color-deep-brown);
+  color: var(--color-parchment);
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+/* 3. COLLAPSIBLE LEFT SIDEBAR */
+.left-sidebar {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: linear-gradient(180deg, rgba(20, 13, 9, 0.97) 0%, rgba(14, 11, 8, 0.98) 100%);
+  border-right: var(--border-gold);
+  padding: 1.15rem 0.85rem 2rem;
+  overflow-y: auto;
+  z-index: 950;
+  transform: translateX(0);
+  transition: transform var(--transition-smooth);
+}
+
+body.sidebar-collapsed .left-sidebar {
+  transform: translateX(-100%);
+}
+
+.sidebar-group {
+  margin-bottom: 1.25rem;
+}
+
+.sidebar-heading {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-saffron);
+  padding: 0 0.65rem 0.45rem;
+  border-bottom: 1px solid rgba(201, 162, 75, 0.16);
+  margin-bottom: 0.45rem;
+}
+
+.sidebar-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-parchment-muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), padding-left var(--transition-fast);
+}
+
+.sidebar-link:hover {
+  color: var(--color-parchment);
+  background: rgba(59, 36, 20, 0.55);
+  border-color: var(--color-gold-dim);
+  padding-left: 0.95rem;
+}
+
+.sidebar-link.active {
+  color: var(--color-gold-bright);
+  background: rgba(201, 162, 75, 0.16);
+  border-color: var(--color-gold);
+  font-weight: 600;
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 900;
+}
+
+/* 4. BREADCRUMBS */
+.breadcrumbs-bar {
+  padding: 0.85rem 2rem;
+  border-bottom: 1px solid rgba(201, 162, 75, 0.18);
+  background: rgba(26, 16, 10, 0.45);
+  font-size: 0.84rem;
+}
+
+.breadcrumbs-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  list-style: none;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.breadcrumbs-list a {
+  color: var(--color-gold);
+  text-decoration: none;
+}
+
+.breadcrumbs-list a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs-sep {
+  color: var(--color-parchment-muted);
+  opacity: 0.6;
+}
+
+.breadcrumbs-current {
+  color: var(--color-parchment);
+  font-weight: 500;
+}
+
+/* 5. PAGE HERO HEADER (FOR INTERIOR PAGES) */
+.page-hero {
+  padding: 2.25rem 2rem;
+  margin-bottom: 2rem;
+  border-radius: var(--radius-lg);
+  border: var(--border-gold);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(217, 115, 26, 0.18), transparent 48%),
+    linear-gradient(135deg, rgba(59, 36, 20, 0.72) 0%, rgba(14, 11, 8, 0.92) 100%);
+  box-shadow: var(--shadow-deep);
+}
+
+.page-hero-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-saffron);
+  margin-bottom: 0.5rem;
+}
+
+.page-hero p {
+  max-width: 720px;
+  margin-top: 0.65rem;
+}
+
+/* 6. SETTINGS MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.76);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 2000;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 480px;
+  background: var(--color-deep-brown);
+  border: var(--border-gold-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-deep);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-gold-dim);
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.settings-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* 7. ENHANCED MULTI-COLUMN FOOTER */
+.footer-grid {
+  max-width: var(--max-width);
+  margin: 0 auto 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.75rem;
+  text-align: left;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+.footer-links a {
+  color: var(--color-parchment-muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+
+.footer-links a:hover {
+  color: var(--color-gold-bright);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--color-gold-dim);
+  padding-top: 1.25rem;
+  text-align: center;
+}
