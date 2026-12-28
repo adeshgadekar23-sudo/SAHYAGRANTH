@@ -5,7 +5,7 @@
 
 window.GCLTranslations = {
   en: {
-    brand: "Grand 3D Library",
+    brand: "Sahyagranth",
     nav_home: "Home",
     nav_explore: "Explore Books",
     nav_categories: "Categories",
@@ -37,7 +37,7 @@ window.GCLTranslations = {
     lang_notice: ""
   },
   hi: {
-    brand: "भव्य 3D पुस्तकालय",
+    brand: "सह्यग्रंथ",
     nav_home: "मुख्य पृष्ठ",
     nav_explore: "पुस्तकें खोजें",
     nav_categories: "श्रेणियाँ",
@@ -69,7 +69,7 @@ window.GCLTranslations = {
     lang_notice: "इंटरफ़ेस हिन्दी में प्रदर्शित है। मूल ऐतिहासिक पुस्तकें अपनी मूल भाषा में सुरक्षित रखी गई हैं।"
   },
   mr: {
-    brand: "भव्य 3D ग्रंथालय",
+    brand: "सह्यग्रंथ",
     nav_home: "मुख्यपृष्ठ",
     nav_explore: "पुस्तके शोधा",
     nav_categories: "विभाग",

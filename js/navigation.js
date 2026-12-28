@@ -27,8 +27,8 @@
             &#9776;
           </button>
           <a href="index.html" class="brand-link">
-            <span class="brand-crest" aria-hidden="true">&#10022;</span>
-            <span class="brand-text" data-i18n="brand">Grand 3D Library</span>
+            
+            <span class="brand-text" data-i18n="brand">Sahyagranth</span>
           </a>
         </div>
 
@@ -147,7 +147,7 @@
       <footer class="site-footer">
         <div class="footer-grid">
           <div>
-            <h3>The Grand Cinematic 3D Library</h3>
+            <h3>Sahyagranth</h3>
             <p style="font-size:0.88rem; margin-top:0.5rem;">
               A digital sanctuary for verified public-domain literature, Indian &amp; Maratha history,
               and modern library management.

@@ -1,4 +1,4 @@
-# The Grand Cinematic 3D Library
+# Sahyagranth
 
 **Created & Designed by Adesh Gadekar**
 
