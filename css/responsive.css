@@ -86,3 +86,25 @@
     text-align: left;
   }
 }
+/* ==========================================================================
+   PHASE 8: PERFORMANCE & MOBILE TOUCH POLISH
+   ========================================================================== */
+.book-card-3d,
+.category-card,
+.author-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 280px 360px;
+}
+
+@media (max-width: 640px) {
+  .btn,
+  .reader-btn,
+  .filter-input,
+  .filter-select {
+    min-height: 40px;
+  }
+
+  .data-table {
+    font-size: 0.8rem;
+  }
+}
