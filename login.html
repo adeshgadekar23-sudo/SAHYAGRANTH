@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Member Login & Registration — The Grand Cinematic 3D Library</title>
+  <title>Member Login &amp; Registration — The Grand Cinematic 3D Library</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body data-page="login" data-section="Account & System" data-title="Member Login & Registration">
@@ -19,21 +20,57 @@
       <div id="app-breadcrumbs"></div>
       <main class="page-content">
         <section class="page-hero">
-          <span class="page-hero-tag">Account & System</span>
-          <h1>Member Login & Registration</h1>
-          <p>Demo library account access stored locally in your browser.</p>
+          <span class="page-hero-tag">Demo Authentication</span>
+          <h1>Member Login &amp; Registration</h1>
+          <p>Switch between demo Member and Admin accounts or register a local demo profile.</p>
         </section>
-        <section class="glass-panel">
-          <h2>Page Shell Ready</h2>
-          <p style="margin-top: 0.6rem;">
-            This page is connected to the master design system and navigation shell. Its full interactive content will be populated in its dedicated build phase.
-          </p>
-        </section>
+
+        <div class="notice-banner">
+          <strong>Important Security Note:</strong> This login uses browser <code>localStorage</code> for front-end demonstration on GitHub Pages. Real production authentication requires a secure server, hashed passwords, and a live SQL database (see <code>database/schema.sql</code>).
+        </div>
+
+        <div id="login-page-root" class="glass-panel">
+          <p id="active-user-banner" style="margin-bottom:1.25rem;"></p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.5rem;">
+            <button id="demo-member-login" class="btn btn-glow" type="button">1-Click Demo Member Login</button>
+            <button id="demo-admin-login" class="btn" type="button">1-Click Demo Admin Login</button>
+          </div>
+
+          <p id="auth-feedback" class="status-bar" style="margin-bottom:1.25rem;" aria-live="polite"></p>
+
+          <div class="form-grid">
+            <form id="login-form" class="glass-panel" style="padding:1.25rem;">
+              <h2 style="margin-bottom:0.85rem;">Sign In by Email</h2>
+              <div class="form-field" style="margin-bottom:0.85rem;">
+                <label for="login-email">Member Email</label>
+                <input id="login-email" type="email" class="filter-input" placeholder="adesh@grandlibrary.demo" required />
+              </div>
+              <button type="submit" class="btn btn-glow">Sign In</button>
+            </form>
+
+            <form id="register-form" class="glass-panel" style="padding:1.25rem;">
+              <h2 style="margin-bottom:0.85rem;">Register New Demo Member</h2>
+              <div class="form-field" style="margin-bottom:0.75rem;">
+                <label for="reg-name">Full Name</label>
+                <input id="reg-name" type="text" class="filter-input" placeholder="Your Full Name" required />
+              </div>
+              <div class="form-field" style="margin-bottom:0.85rem;">
+                <label for="reg-email">Email Address</label>
+                <input id="reg-email" type="email" class="filter-input" placeholder="reader@example.com" required />
+              </div>
+              <button type="submit" class="btn">Create Demo Account</button>
+            </form>
+          </div>
+        </div>
       </main>
       <div id="app-footer"></div>
     </div>
   </div>
   <script src="js/navigation.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/library.js"></script>
 </body>
 </html>
