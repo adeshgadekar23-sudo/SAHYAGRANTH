@@ -20,29 +20,47 @@
       <div id="app-breadcrumbs"></div>
       <main class="page-content">
         <section class="page-hero">
-          <span class="page-hero-tag">Indian History</span>
-          <h1>Maratha Empire</h1>
-          <p>Chronicles of Maratha rise, administration, diplomacy, and 18th-century expansion.</p>
+          <span class="page-hero-tag">Historical Wing • 1674–1818</span>
+          <h1>The Maratha Empire</h1>
+          <p>
+            From the foundation of Swarajya in the Sahyadris to an 18th-century pan-Indian confederacy—studied
+            through both Indian archival scholars (Ranade, Sardesai, Sen) and colonial-era accounts.
+          </p>
         </section>
 
-        <section aria-label="Search and filter books">
+        <section class="glass-panel" style="margin-bottom:2rem;">
+          <h2>Key Historical Themes</h2>
+          <div class="category-grid" style="margin-top:1.15rem;">
+            <article class="author-card">
+              <h3>Rise &amp; Resilience (1680–1707)</h3>
+              <p style="font-size:0.86rem; margin-top:0.4rem;">Defending Swarajya under Chhatrapati Sambhaji Maharaj, Chhatrapati Rajaram Maharaj, and Maharani Tarabai during the 27-year Deccan conflict.</p>
+            </article>
+            <article class="author-card">
+              <h3>Peshwa Era &amp; Confederacy</h3>
+              <p style="font-size:0.86rem; margin-top:0.4rem;">Administrative coordination across Pune, Gwalior (Shinde), Indore (Holkar), Baroda (Gaekwad), and Nagpur (Bhonsle).</p>
+            </article>
+            <article class="author-card">
+              <h3>Diplomacy, Panipat &amp; Resurgence</h3>
+              <p style="font-size:0.86rem; margin-top:0.4rem;">Northern expansion, the Third Battle of Panipat (1761), and the swift recovery led by Peshwa Madhavrao I and Mahadji Shinde.</p>
+            </article>
+          </div>
+        </section>
+
+        <section aria-label="Search Maratha Empire books">
           <div class="filter-bar">
-            <input id="filter-search" class="filter-input" type="search" placeholder="Search title, author, or year..." aria-label="Search books" />
-            
+            <input id="filter-search" class="filter-input" type="search" placeholder="Search Maratha Empire books..." aria-label="Search books" />
             <select id="filter-access" class="filter-select" aria-label="Filter by availability">
               <option value="all">All Editions</option>
               <option value="online">Read Online (Public Domain)</option>
               <option value="available">Physical Copy Available</option>
             </select>
             <select id="filter-sort" class="filter-select" aria-label="Sort books">
-              <option value="title-asc">Sort: Title (A–Z)</option>
               <option value="year-asc">Sort: Oldest First</option>
               <option value="year-desc">Sort: Newest First</option>
+              <option value="title-asc">Sort: Title (A–Z)</option>
             </select>
           </div>
-          <div class="catalog-meta">
-            <span id="catalog-count">Loading verified catalog...</span>
-          </div>
+          <div class="catalog-meta"><span id="catalog-count">Loading archive...</span></div>
           <div id="catalog-grid" class="book-grid"></div>
         </section>
       </main>

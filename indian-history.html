@@ -20,29 +20,47 @@
       <div id="app-breadcrumbs"></div>
       <main class="page-content">
         <section class="page-hero">
-          <span class="page-hero-tag">Indian History</span>
+          <span class="page-hero-tag">Historical Wing • Ancient to Modern</span>
           <h1>History of India</h1>
-          <p>Verified historical works spanning Ancient, Deccan, Medieval, Economic, and Colonial India.</p>
+          <p>
+            Explore epigraphic Deccan histories, Vijayanagara chronicles, maritime trade, colonial economic critiques
+            (Dutt and Naoroji), and the Indian independence movement.
+          </p>
         </section>
 
-        <section aria-label="Search and filter books">
+        <section class="glass-panel" style="margin-bottom:2rem;">
+          <h2>Historical Periods Covered</h2>
+          <div class="category-grid" style="margin-top:1.15rem;">
+            <article class="author-card">
+              <h3>Ancient &amp; Early Deccan</h3>
+              <p style="font-size:0.86rem; margin-top:0.4rem;">Maurya, Satavahana, Gupta, Chalukya, Rashtrakuta, and Yadava eras documented in R.G. Bhandarkar's epigraphic research.</p>
+            </article>
+            <article class="author-card">
+              <h3>Medieval &amp; Regional Kingdoms</h3>
+              <p style="font-size:0.86rem; margin-top:0.4rem;">Vijayanagara, Mughal period, maritime Indian Ocean commerce, and the rise of the Maratha Empire.</p>
+            </article>
+            <article class="author-card">
+              <h3>Colonial Critique &amp; Freedom</h3>
+              <p style="font-size:0.86rem; margin-top:0.4rem;">Economic analyses by Dadabhai Naoroji and R.C. Dutt alongside the 1857 uprising and modern constitutional India.</p>
+            </article>
+          </div>
+        </section>
+
+        <section aria-label="Search History of India books">
           <div class="filter-bar">
-            <input id="filter-search" class="filter-input" type="search" placeholder="Search title, author, or year..." aria-label="Search books" />
-            
+            <input id="filter-search" class="filter-input" type="search" placeholder="Search History of India books..." aria-label="Search books" />
             <select id="filter-access" class="filter-select" aria-label="Filter by availability">
               <option value="all">All Editions</option>
               <option value="online">Read Online (Public Domain)</option>
               <option value="available">Physical Copy Available</option>
             </select>
             <select id="filter-sort" class="filter-select" aria-label="Sort books">
-              <option value="title-asc">Sort: Title (A–Z)</option>
               <option value="year-asc">Sort: Oldest First</option>
               <option value="year-desc">Sort: Newest First</option>
+              <option value="title-asc">Sort: Title (A–Z)</option>
             </select>
           </div>
-          <div class="catalog-meta">
-            <span id="catalog-count">Loading verified catalog...</span>
-          </div>
+          <div class="catalog-meta"><span id="catalog-count">Loading archive...</span></div>
           <div id="catalog-grid" class="book-grid"></div>
         </section>
       </main>

@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact the Library — The Grand Cinematic 3D Library</title>
+  <title>Contact — The Grand Cinematic 3D Library</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
-<body data-page="contact" data-section="Information" data-title="Contact the Library">
+<body data-page="contact" data-section="Information" data-title="Contact">
   <div id="app-navbar"></div>
   <div class="app-layout">
     <div id="app-sidebar"></div>
@@ -19,15 +20,39 @@
       <div id="app-breadcrumbs"></div>
       <main class="page-content">
         <section class="page-hero">
-          <span class="page-hero-tag">Information</span>
+          <span class="page-hero-tag">Reader Desk</span>
           <h1>Contact the Library</h1>
-          <p>Reach out with book suggestions, historical archive notes, or feedback.</p>
+          <p>Suggest a verified public-domain volume, report a historical citation note, or share feedback.</p>
         </section>
-        <section class="glass-panel">
-          <h2>Page Shell Ready</h2>
-          <p style="margin-top: 0.6rem;">
-            This page is connected to the master design system and navigation shell. Its full interactive content will be populated in its dedicated build phase.
-          </p>
+
+        <section class="glass-panel" style="max-width:680px;">
+          <form id="contact-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="c-name">Your Name</label>
+                <input id="c-name" type="text" class="filter-input" required placeholder="Full Name" />
+              </div>
+              <div class="form-field">
+                <label for="c-email">Email Address</label>
+                <input id="c-email" type="email" class="filter-input" required placeholder="you@example.com" />
+              </div>
+            </div>
+            <div class="form-field" style="margin-bottom:0.85rem;">
+              <label for="c-topic">Topic</label>
+              <select id="c-topic" class="filter-select">
+                <option>Suggest a Public-Domain Book</option>
+                <option>Historical Archive Feedback</option>
+                <option>Translation Suggestion (HI / MR)</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-field" style="margin-bottom:1rem;">
+              <label for="c-msg">Message</label>
+              <textarea id="c-msg" class="filter-input" rows="4" required placeholder="Write your message..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-glow">Send Message (Demo)</button>
+            <p id="contact-status" class="status-bar" aria-live="polite"></p>
+          </form>
         </section>
       </main>
       <div id="app-footer"></div>
@@ -35,5 +60,13 @@
   </div>
   <script src="js/navigation.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("contact-status").textContent =
+        "Thank you! Your message was recorded locally (static GitHub Pages demo — no email server is connected).";
+      e.target.reset();
+    });
+  </script>
 </body>
 </html>
