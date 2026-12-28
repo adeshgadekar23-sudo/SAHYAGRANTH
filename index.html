@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Grand Cinematic 3D Library — Phase 1 Design System</title>
+  <meta name="description" content="A cinematic 3D digital library and reading experience created and designed by Adesh Gadekar." />
+
+  <!-- Google Fonts: Cinzel, Inter, Cormorant Garamond, Noto Serif Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Master Design System Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero-banner">
+    <div class="container">
+      <span class="hero-badge">Phase 1 • Design System &amp; CSS 3D Foundation</span>
+      <h1 class="hero-title">The Grand Cinematic 3D Library</h1>
+      <p>
+        A warm, golden-lit digital sanctuary for timeless books, Indian &amp; Maratha history,
+        and distraction-free online reading.
+      </p>
+
+      <div class="hero-controls">
+        <button id="toggle-reduce-motion" class="btn" type="button" aria-pressed="false">
+          Reduce Motion: OFF
+        </button>
+        <button id="toggle-low-graphics" class="btn" type="button" aria-pressed="false">
+          Low Graphics Mode: OFF
+        </button>
+      </div>
+      <p id="system-status" class="status-bar" aria-live="polite">
+        System Status: Initializing...
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Section 1: Color Palette -->
+    <section class="section" aria-labelledby="palette-heading">
+      <div class="section-header">
+        <h2 id="palette-heading">1. Cinematic Color Palette</h2>
+        <p class="section-subtitle">Defined as CSS variables in css/style.css for consistent styling across all 18 pages.</p>
+      </div>
+
+      <div class="swatch-grid">
+        <article class="swatch-card">
+          <div class="swatch-color" style="background-color: #0E0B08;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Near Black</div>
+            <div class="swatch-hex">#0E0B08</div>
+          </div>
+        </article>
+        <article class="swatch-card">
+          <div class="swatch-color" style="background-color: #1A100A;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Deep Brown</div>
+            <div class="swatch-hex">#1A100A</div>
+          </div>
+        </article>
+        <article class="swatch-card">
+          <div class="swatch-color" style="background-color: #3B2414;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Walnut</div>
+            <div class="swatch-hex">#3B2414</div>
+          </div>
+        </article>
+        <article class="swatch-card">
+          <div class="swatch-color" style="background-color: #C9A24B;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Antique Gold</div>
+            <div class="swatch-hex">#C9A24B</div>
+          </div>
+        </article>
+        <article class="swatch-card">
+          <div class="swatch-color" style="background-color: #F1E6CF;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Parchment</div>
+            <div class="swatch-hex">#F1E6CF</div>
+          </div>
+        </article>
+        <article class="swatch-card">
+          <div class="swatch-color" style="background-color: #D9731A;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Saffron</div>
+            <div class="swatch-hex">#D9731A</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Typography -->
+    <section class="section" aria-labelledby="typography-heading">
+      <div class="section-header">
+        <h2 id="typography-heading">2. Multilingual Typography System</h2>
+        <p class="section-subtitle">Four paired typefaces covering headings, UI controls, long-form reading, and Devanagari scripts.</p>
+      </div>
+
+      <div class="glass-panel">
+        <h3>Cinzel — Grand Architectural Headings</h3>
+        <p style="margin: 0.75rem 0 1.25rem;">
+          Inter — Clean, legible interface labels, navigation links, filters, and dashboard data tables.
+        </p>
+        <p class="font-reading" style="margin-bottom: 1.25rem;">
+          “Cormorant Garamond — Designed for comfortable, book-like online reading across chapters and historical archives.”
+        </p>
+        <p class="font-devanagari" lang="mr">
+          मराठी (Noto Serif Devanagari): स्वराज्याचा गौरवशाली इतिहास आणि ज्ञानसंग्रह एका भव्य डिजिटल ग्रंथालयात.
+        </p>
+        <p class="font-devanagari" lang="hi" style="margin-top: 0.4rem;">
+          हिन्दी (Noto Serif Devanagari): विश्वसनीय पुस्तकों और भारतीय इतिहास का एक भव्य डिजिटल पुस्तकालय।
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: Live CSS 3D Book Prototype -->
+    <section class="section" aria-labelledby="prototype-heading">
+      <div class="section-header">
+        <h2 id="prototype-heading">3. Pure CSS 3D Book Card Prototype</h2>
+        <p class="section-subtitle">Hover over the book below to verify CSS 3D perspective, spine depth, and page-edge rendering without Three.js.</p>
+      </div>
+
+      <div class="glass-panel book-stage">
+        <div class="book-3d" tabindex="0" aria-label="3D book preview: Shivaji and His Times by Jadunath Sarkar">
+          <div class="book-cover">
+            <span class="book-label">Historical Archive</span>
+            <div class="book-title-preview">Shivaji and His Times</div>
+            <div class="book-author-preview">Jadunath Sarkar • 1919</div>
+          </div>
+        </div>
+
+        <div style="flex: 1; min-width: 240px;">
+          <h3>How This 3D Effect Works</h3>
+          <p style="margin-top: 0.6rem;">
+            The container uses <code>perspective: 1200px</code>, while the book uses
+            <code>transform-style: preserve-3d</code>. Its spine (<code>::before</code>) and stacked paper pages
+            (<code>::after</code>) are rotated 90 degrees in 3D space. Hovering rotates the entire book along the Y-axis.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="creator-credit">Created &amp; Designed by Adesh Gadekar</p>
+      <p style="font-size: 0.85rem; margin-top: 0.35rem;">
+        The Grand Cinematic 3D Library • Phase 1 Setup Complete
+      </p>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
