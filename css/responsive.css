@@ -345,3 +345,405 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   SAHYAGRANTH — DEEP CONTRAST & FRESH DUAL-THEME MASTER OVERRIDE
+   Loaded last on all 18 pages: guarantees razor-sharp readability everywhere
+   ========================================================================== */
+
+/* 1. FRESH HIGH-CONTRAST DARK MODE ("DEEP OCEAN INK") */
+:root,
+body[data-site-theme="dark"] {
+  --bg-page: #090E1A;
+  --bg-surface: #111A2E;
+  --bg-elevated: #17233B;
+  --bg-input: #0D1526;
+  --border-subtle: rgba(148, 163, 184, 0.22);
+  --border-accent: rgba(56, 189, 248, 0.55);
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #CBD5E1;     /* High-contrast small sentences (>11:1) */
+  --text-placeholder: #94A3B8;
+
+  --accent-primary: #38BDF8;     /* Fresh Electric Sky */
+  --accent-primary-hover: #7DD3FC;
+  --accent-secondary: #34D399;   /* Vibrant Mint Emerald */
+  --accent-warm: #FBBF24;        /* Crisp Sun Amber */
+
+  /* Map legacy tokens cleanly */
+  --color-near-black: var(--bg-page);
+  --color-deep-brown: var(--bg-surface);
+  --color-walnut: var(--bg-elevated);
+  --color-gold: var(--accent-primary);
+  --color-gold-bright: var(--accent-primary-hover);
+  --color-parchment: var(--text-primary);
+  --color-parchment-muted: var(--text-secondary);
+  --color-saffron: var(--accent-warm);
+  --surface-glass: rgba(17, 26, 46, 0.88);
+  --surface-card: var(--bg-surface);
+  --border-gold: 1px solid var(--border-subtle);
+  --border-gold-strong: 1px solid var(--border-accent);
+}
+
+/* 2. FRESH HIGH-CONTRAST LIGHT MODE ("CRISP PORCELAIN & OCEAN") */
+body[data-site-theme="light"] {
+  --bg-page: #F4F7FB;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EEF4FA;
+  --bg-input: #FFFFFF;
+  --border-subtle: #CBD5E1;
+  --border-accent: #0284C7;
+
+  --text-primary: #0F172A;       /* Crisp Ink (>16:1) */
+  --text-secondary: #334155;     /* Razor-sharp small sentences (>9.5:1) */
+  --text-placeholder: #64748B;
+
+  --accent-primary: #0284C7;     /* Fresh Ocean Blue */
+  --accent-primary-hover: #0369A1;
+  --accent-secondary: #059669;   /* Crisp Emerald */
+  --accent-warm: #D97706;        /* Clean Warm Amber */
+
+  --color-near-black: var(--bg-page);
+  --color-deep-brown: var(--bg-surface);
+  --color-walnut: var(--bg-elevated);
+  --color-gold: var(--accent-primary);
+  --color-gold-bright: var(--accent-primary-hover);
+  --color-parchment: var(--text-primary);
+  --color-parchment-muted: var(--text-secondary);
+  --color-saffron: var(--accent-warm);
+  --surface-glass: rgba(255, 255, 255, 0.94);
+  --surface-card: #FFFFFF;
+  --border-gold: 1px solid var(--border-subtle);
+  --border-gold-strong: 1px solid var(--border-accent);
+  --shadow-deep: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --shadow-gold-glow: 0 8px 22px rgba(2, 132, 199, 0.16);
+
+  background-color: var(--bg-page) !important;
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(2, 132, 199, 0.09), transparent 40%),
+    radial-gradient(circle at 90% 12%, rgba(5, 150, 105, 0.08), transparent 40%) !important;
+}
+
+/* 3. GLOBAL READABILITY FLOOR (NO TINY OR WASHED-OUT SENTENCES) */
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+h1, h2, h3, h4,
+.book-card-title,
+.stat-value,
+.modal-header h2 {
+  color: var(--text-primary) !important;
+}
+
+p,
+.section-subtitle,
+.book-card-author,
+.book-summary-short,
+.stat-label,
+.breadcrumbs-sep,
+.footer-links a {
+  color: var(--text-secondary) !important;
+}
+
+.section-subtitle,
+.book-summary-short,
+.book-card-author {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* 4. NAVBAR, DROPDOWN, SIDEBAR & BREADCRUMBS (BOTH MODES) */
+.top-navbar {
+  background: var(--surface-glass) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.brand-link {
+  color: var(--text-primary) !important;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.nav-links a,
+.nav-dropdown-btn {
+  color: var(--text-secondary) !important;
+}
+
+.nav-links a:hover,
+.nav-links a.active,
+.nav-dropdown-btn:hover {
+  color: var(--accent-primary) !important;
+  background: rgba(56, 189, 248, 0.12) !important;
+}
+
+.dropdown-menu,
+.nav-links.mobile-open {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.left-sidebar {
+  background: var(--bg-surface) !important;
+  border-right: 1px solid var(--border-subtle) !important;
+}
+
+.sidebar-heading {
+  color: var(--accent-primary) !important;
+}
+
+.sidebar-link {
+  color: var(--text-secondary) !important;
+}
+
+.sidebar-link:hover {
+  color: var(--text-primary) !important;
+  background: var(--bg-elevated) !important;
+}
+
+.sidebar-link.active {
+  color: var(--accent-primary) !important;
+  background: rgba(56, 189, 248, 0.14) !important;
+  border-color: var(--border-accent) !important;
+}
+
+.breadcrumbs-bar {
+  background: var(--bg-elevated) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.breadcrumbs-list a { color: var(--accent-primary) !important; font-weight: 500; }
+.breadcrumbs-current { color: var(--text-primary) !important; }
+
+/* 5. HEROES, CARDS, PANELS & BADGES (BOTH MODES) */
+.page-hero {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-surface) 100%) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--shadow-deep) !important;
+}
+
+.page-hero-tag,
+.book-meta-tag,
+.timeline-year {
+  color: var(--accent-warm) !important;
+  font-weight: 700;
+}
+
+.hero-badge {
+  color: var(--accent-primary) !important;
+  border-color: var(--border-accent) !important;
+  background: rgba(56, 189, 248, 0.12) !important;
+}
+
+.cinematic-hero {
+  border: 1px solid var(--border-subtle) !important;
+}
+
+body[data-site-theme="dark"] .cinematic-hero {
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(56, 189, 248, 0.20), transparent 50%),
+    radial-gradient(ellipse at 85% 20%, rgba(52, 211, 153, 0.16), transparent 48%),
+    linear-gradient(180deg, #111A2E 0%, #090E1A 100%) !important;
+}
+
+body[data-site-theme="light"] .cinematic-hero {
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(2, 132, 199, 0.12), transparent 52%),
+    radial-gradient(ellipse at 85% 20%, rgba(5, 150, 105, 0.10), transparent 52%),
+    linear-gradient(180deg, #FFFFFF 0%, #EEF4FA 100%) !important;
+}
+
+.glass-panel,
+.book-card-inner,
+.author-card,
+.stat-card,
+.timeline-item,
+.filter-bar,
+.table-wrap,
+.modal-dialog {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.recommendation-result {
+  background: var(--bg-elevated) !important;
+  border-left: 4px solid var(--accent-primary) !important;
+}
+
+.notice-banner,
+.historical-note-box {
+  background: rgba(245, 158, 11, 0.12) !important;
+  border-color: var(--accent-warm) !important;
+  color: var(--text-primary) !important;
+}
+
+.badge {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  font-weight: 500;
+}
+
+.badge-pd {
+  background: rgba(5, 150, 105, 0.14) !important;
+  color: var(--accent-secondary) !important;
+  border-color: rgba(5, 150, 105, 0.45) !important;
+}
+
+.badge-ref {
+  background: rgba(217, 119, 6, 0.14) !important;
+  color: var(--accent-warm) !important;
+  border-color: rgba(217, 119, 6, 0.45) !important;
+}
+
+/* 6. INPUTS, SELECTS, BUTTONS & TABLES (100% CRISP IN BOTH MODES) */
+.filter-input,
+.filter-select,
+.lang-select,
+.hero-search-form {
+  background: var(--bg-input) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.filter-select option,
+.lang-select option {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+}
+
+.hero-search-input,
+.filter-input {
+  color: var(--text-primary) !important;
+}
+
+.hero-search-input::placeholder,
+.filter-input::placeholder {
+  color: var(--text-placeholder) !important;
+  opacity: 1;
+}
+
+.live-suggest-list {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-accent) !important;
+}
+
+.live-suggest-list a,
+.spotlight-results a {
+  color: var(--text-primary) !important;
+}
+
+.btn {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.btn:hover {
+  border-color: var(--accent-primary) !important;
+  color: var(--accent-primary) !important;
+}
+
+.btn-glow,
+.btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, #0284C7 0%, #059669 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+
+.btn-glow:hover {
+  filter: brightness(1.1);
+  color: #FFFFFF !important;
+}
+
+.icon-btn {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.data-table th {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+}
+
+.data-table td,
+.details-table td {
+  color: var(--text-secondary) !important;
+}
+
+.details-table th {
+  color: var(--accent-primary) !important;
+}
+
+.toast-banner {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--accent-primary) !important;
+}
+
+/* 7. LOCK CRISP WHITE TEXT ON DARK ARTWORK CARDS & 3D BOOK COVERS IN BOTH MODES */
+.mini-book-front *,
+.fan-book *,
+.book-cover *,
+.bento-card h3,
+.bento-card p,
+.sahyadri-banner h2,
+.sahyadri-banner p {
+  color: #FFFFFF !important;
+}
+
+.bento-card p,
+.sahyadri-banner p {
+  color: #E2E8F0 !important;
+}
+
+.sahyadri-banner .timeline-item {
+  background: rgba(9, 14, 26, 0.86) !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+}
+
+.sahyadri-banner .timeline-item p {
+  color: #E2E8F0 !important;
+}
+
+/* 8. FOOTER & MOBILE NAVIGATION POLISH */
+.site-footer {
+  background: var(--bg-surface) !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+
+.creator-credit {
+  color: var(--accent-primary) !important;
+}
+
+.mobile-cat-strip {
+  background: var(--bg-surface) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.mobile-chip {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.mobile-chip.active {
+  background: var(--accent-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--accent-primary) !important;
+}
+
+.mobile-bottom-nav {
+  background: var(--surface-glass) !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+
+.bottom-nav-item {
+  color: var(--text-secondary) !important;
+}
+
+.bottom-nav-item.active {
+  color: var(--accent-primary) !important;
+}
