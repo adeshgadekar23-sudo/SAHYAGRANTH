@@ -5,7 +5,7 @@
 
 window.GCLTranslations = {
   en: {
-    brand: "Sahyagranth",
+    brand: "SAHYAGRANTH",
     nav_home: "Home",
     nav_explore: "Explore Books",
     nav_categories: "Categories",

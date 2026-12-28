@@ -310,3 +310,14 @@ window.GCLStorage = (function createStorageLayer() {
     updateReservationStatus
   };
 })();
+
+/* Sync any newly added default catalog books into existing localStorage */
+(function syncNewBooks() {
+  if (!window.GCLStorage || !Array.isArray(window.GCL_DEFAULT_BOOKS)) return;
+  const current = window.GCLStorage.getAllBooks();
+  const existingIds = new Set(current.map((b) => b.id));
+  const missing = window.GCL_DEFAULT_BOOKS.filter((b) => !existingIds.has(b.id));
+  if (missing.length > 0) {
+    window.GCLStorage.saveAllBooks([...current, ...missing]);
+  }
+})();

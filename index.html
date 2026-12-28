@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sahyagranth — Home</title>
-  <meta name="description" content="Explore timeless books, Indian and Maratha history, and a distraction-free reading room. Created & Designed by Adesh Gadekar." />
+  <title>SAHYAGRANTH — Independent Digital Library &amp; Historical Archive</title>
+  <meta name="description" content="SAHYAGRANTH — Discover 84 verified classics, Indian & Maratha history, and a calm online reading room. Created & Designed by Adesh Gadekar." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,wght@0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -20,7 +20,7 @@
 </head>
 <body data-page="home" data-title="Home">
   <div id="library-loader" class="library-loader" aria-hidden="true">
-    <div class="loader-text">Opening Sahyagranth</div>
+    <div class="loader-text">SAHYAGRANTH</div>
   </div>
 
   <div id="app-navbar"></div>
@@ -30,342 +30,231 @@
 
     <div class="app-main">
       <main class="page-content">
-        <section class="cinematic-hero" aria-label="Library Entrance">
+        <!-- 1. WIDESCREEN SPLIT-HERO WITH LIVE 3D FANNED BOOK STACK -->
+        <section class="cinematic-hero split-hero" aria-label="Welcome to SAHYAGRANTH">
           <div class="hero-arches" aria-hidden="true"></div>
           <div id="dust-layer" class="dust-layer" aria-hidden="true"></div>
 
-          <div class="hero-inner">
-            <span class="hero-badge">Independent Digital Archive Digital Heritage &amp; Online Reading Sanctuaryamp; Reading Room</span>
-            <h1 class="animated-gold-title">Sahyagranth</h1>
-            <p style="font-size: 1.05rem;">
-              Step beneath warm golden arches to discover verified public-domain classics,
-              Indian &amp; Maratha historical chronicles, and a calm online reading room.
+          <div style="position:relative; z-index:2;">
+            <span class="hero-badge">Verified Digital Archive • EN / हिन्दी / मराठी</span>
+            <h1 class="animated-gold-title">SAHYAGRANTH</h1>
+            <p style="font-size: 1.04rem; max-width: 540px;">
+              A modern reading sanctuary uniting 84 verified public-domain classics, Sahyadri &amp; Indian
+              historical chronicles, and a distraction-free online reader.
             </p>
 
-            <form id="hero-search-form" class="hero-search-form" role="search">
-              <label for="hero-search-input" style="position:absolute;left:-9999px;">Search books by title, author, or category</label>
-              <input
-                id="hero-search-input"
-                class="hero-search-input"
-                type="search"
-                placeholder="Search by title, author, or topic (e.g., Shivaji, James, Finance)..."
-              />
-              <button type="submit" class="btn btn-glow">Search Catalog</button>
-            </form>
-
-            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;">
-              <a href="explore.html" class="btn">Explore All Books</a>
-              <a href="shivaji.html" class="btn">Chhatrapati Shivaji Maharaj</a>
-              <a href="reading-room.html" class="btn">Open Reading Room</a>
+            <div class="live-suggest-box">
+              <form id="hero-search-form" class="hero-search-form" role="search">
+                <label for="hero-search-input" style="position:absolute;left:-9999px;">Search books</label>
+                <input
+                  id="hero-search-input"
+                  class="hero-search-input"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Search 84 books by title or author (e.g., Shivaji, Darwin, Seneca)..."
+                />
+                <button type="submit" class="btn btn-glow">Search</button>
+              </form>
+              <ul id="hero-suggest-list" class="live-suggest-list" aria-label="Live search suggestions"></ul>
             </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+              <a href="explore.html" class="btn btn-glow">Explore All 84 Books</a>
+              <a href="shivaji.html" class="btn">Chhatrapati Shivaji Maharaj</a>
+              <a href="reading-room.html" class="btn">Reading Room</a>
+            </div>
+
+            <div class="hero-metrics">
+              <div><strong>84</strong>Verified Volumes</div>
+              <div><strong>7</strong>Curated Wings</div>
+              <div><strong>3</strong>Languages (EN/HI/MR)</div>
+              <div><strong>100%</strong>Open &amp; Ad-Free</div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Fanned Book Showcase -->
+          <div class="hero-book-fan" style="position:relative; z-index:2;" aria-label="Interactive 3D Featured Books">
+            <a href="book-details.html?id=psych-01" class="fan-book fan-book-1 cover-theme-psych">
+              <span class="book-meta-tag">Psychology</span>
+              <div class="book-title-preview" style="font-size:1.05rem;">The Principles of Psychology</div>
+              <div class="book-author-preview">William James</div>
+            </a>
+            <a href="book-details.html?id=shivaji-01" class="fan-book fan-book-2 cover-theme-history">
+              <span class="book-meta-tag">Featured Archive</span>
+              <div class="book-title-preview" style="font-size:1.15rem;">Shivaji and His Times</div>
+              <div class="book-author-preview">Jadunath Sarkar • 1919</div>
+            </a>
+            <a href="book-details.html?id=money-03" class="fan-book fan-book-3 cover-theme-finance">
+              <span class="book-meta-tag">Economics</span>
+              <div class="book-title-preview" style="font-size:1.05rem;">The Wealth of Nations</div>
+              <div class="book-author-preview">Adam Smith</div>
+            </a>
           </div>
         </section>
 
+        <!-- 2. ASYMMETRIC BENTO GRID FOR ALL 7 WINGS -->
+        <section class="section" data-reveal aria-labelledby="categories-heading">
+          <div class="section-header">
+            <h2 id="categories-heading">Explore the Seven Wings</h2>
+            <p class="section-subtitle">12 verified books in every wing—from Sahyadri statecraft to timeless philosophy.</p>
+          </div>
+
+          <div class="bento-grid">
+            <a href="shivaji.html" class="bento-card bento-span-2" style="background-image: linear-gradient(180deg, rgba(11,15,23,0.18), rgba(11,15,23,0.92)), url('assets/images/categories/card-shivaji.svg');">
+              <span class="book-meta-tag">Flagship Historical Archive • 12 Volumes</span>
+              <h3 style="font-size:1.35rem; margin:0.3rem 0; color:#F8FAFC;">Chhatrapati Shivaji Maharaj</h3>
+              <p style="font-size:0.88rem; color:#CBD5E1;">Swarajya, Sahyadri hill forts, Ashta Pradhan Mandal, and maritime sovereignty.</p>
+            </a>
+
+            <a href="maratha-empire.html" class="bento-card bento-span-2" style="background-image: linear-gradient(180deg, rgba(11,15,23,0.18), rgba(11,15,23,0.92)), url('assets/images/categories/card-maratha.svg');">
+              <span class="book-meta-tag">Historical Wing • 12 Volumes</span>
+              <h3 style="font-size:1.35rem; margin:0.3rem 0; color:#F8FAFC;">Maratha Empire</h3>
+              <p style="font-size:0.88rem; color:#CBD5E1;">Rise of Maratha power, Peshwa administration, diplomacy, and archival chronicles.</p>
+            </a>
+
+            <a href="indian-history.html" class="bento-card bento-span-2" style="background-image: linear-gradient(180deg, rgba(11,15,23,0.18), rgba(11,15,23,0.92)), url('assets/images/categories/card-india.svg');">
+              <span class="book-meta-tag">Ancient to Modern • 12 Volumes</span>
+              <h3 style="font-size:1.25rem; margin:0.3rem 0; color:#F8FAFC;">History of India</h3>
+              <p style="font-size:0.86rem; color:#CBD5E1;">Epigraphic Deccan studies, Vijayanagara, economic critiques, and independence archives.</p>
+            </a>
+
+            <a href="psychology.html" class="bento-card" style="background-image: linear-gradient(180deg, rgba(11,15,23,0.22), rgba(11,15,23,0.92)), url('assets/images/categories/card-mind.svg');">
+              <span class="book-meta-tag">12 Volumes</span>
+              <h3 style="margin:0.25rem 0; color:#F8FAFC;">Psychology</h3>
+              <p style="font-size:0.84rem; color:#CBD5E1;">Habit, emotion, dreams, and reasoning.</p>
+            </a>
+
+            <a href="money.html" class="bento-card" style="background-image: linear-gradient(180deg, rgba(11,15,23,0.22), rgba(11,15,23,0.92)), url('assets/images/categories/card-mind.svg');">
+              <span class="book-meta-tag">12 Volumes</span>
+              <h3 style="margin:0.25rem 0; color:#F8FAFC;">Money &amp; Finance</h3>
+              <p style="font-size:0.84rem; color:#CBD5E1;">Markets, bubbles, thrift, and economics.</p>
+            </a>
+
+            <a href="education.html" class="bento-card bento-span-2" style="background-image: linear-gradient(180deg, rgba(11,15,23,0.22), rgba(11,15,23,0.92)), url('assets/images/categories/card-mind.svg');">
+              <span class="book-meta-tag">Pedagogy • 12 Volumes</span>
+              <h3 style="margin:0.25rem 0; color:#F8FAFC;">Education</h3>
+              <p style="font-size:0.86rem; color:#CBD5E1;">Dewey, Montessori, Plato, Locke, and Comenius on lifelong learning.</p>
+            </a>
+
+            <a href="lifestyle.html" class="bento-card bento-span-2" style="background-image: linear-gradient(180deg, rgba(11,15,23,0.22), rgba(11,15,23,0.92)), url('assets/images/categories/card-mind.svg');">
+              <span class="book-meta-tag">Self-Mastery • 12 Volumes</span>
+              <h3 style="margin:0.25rem 0; color:#F8FAFC;">Lifestyle</h3>
+              <p style="font-size:0.86rem; color:#CBD5E1;">Marcus Aurelius, Seneca, Thoreau, and Kahlil Gibran on discipline and clarity.</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- 3. FEATURED 3D BOOKSHELF CAROUSEL -->
         <section class="section" data-reveal aria-labelledby="featured-heading">
           <div class="section-header carousel-header">
             <div>
-              <h2 id="featured-heading">Featured Volumes</h2>
-              <p class="section-subtitle">Hover over any volume to experience CSS 3D cover depth and golden light reflection.</p>
+              <h2 id="featured-heading">Featured on the Shelf</h2>
+              <p class="section-subtitle">Hover over any volume for live 3D cover opening and pointer-tracked depth.</p>
             </div>
             <div class="carousel-controls">
-              <button id="carousel-prev" class="icon-btn" type="button" aria-label="Scroll featured books left">&larr;</button>
-              <button id="carousel-next" class="icon-btn" type="button" aria-label="Scroll featured books right">&rarr;</button>
+              <button id="carousel-prev" class="icon-btn" type="button" aria-label="Scroll left">&larr;</button>
+              <button id="carousel-next" class="icon-btn" type="button" aria-label="Scroll right">&rarr;</button>
             </div>
           </div>
 
           <div id="featured-carousel" class="bookshelf-row">
             <article class="book-card-3d">
               <div class="book-card-inner">
-                <div class="mini-book-stage">
-                  <div class="mini-book">
-                    <div class="mini-book-pages"></div>
-                    <div class="mini-book-front cover-theme-history">
-                      <span class="book-meta-tag">Shivaji Maharaj</span>
-                      <div class="book-title-preview" style="font-size:1rem;">Shivaji and His Times</div>
-                      <div class="book-author-preview" style="font-size:0.82rem;">Jadunath Sarkar</div>
-                    </div>
-                  </div>
-                </div>
-                <h3 class="book-card-title">Shivaji and His Times</h3>
-                <p class="book-card-author">Jadunath Sarkar • 1919</p>
-                <div class="book-card-actions">
-                  <a href="book-details.html?id=shivaji-01" class="btn btn-sm">Details</a>
-                  <a href="reading-room.html?id=shivaji-01" class="btn btn-glow btn-sm">Read</a>
-                </div>
+                <div class="mini-book-stage"><div class="mini-book"><div class="mini-book-pages"></div><div class="mini-book-front cover-theme-history"><span class="book-meta-tag">Shivaji Maharaj</span><div class="book-title-preview" style="font-size:0.96rem;">Ajnapatra</div><div class="book-author-preview" style="font-size:0.78rem;">Ramachandra Pant Amatya</div></div></div></div>
+                <h3 class="book-card-title">Ajnapatra (Royal Edict)</h3>
+                <p class="book-card-author">Ramachandra Pant • 1715</p>
+                <div class="book-card-actions"><a href="book-details.html?id=shivaji-07" class="btn btn-sm">Details</a><a href="reading-room.html?id=shivaji-07" class="btn btn-glow btn-sm">Read</a></div>
               </div>
             </article>
 
             <article class="book-card-3d">
               <div class="book-card-inner">
-                <div class="mini-book-stage">
-                  <div class="mini-book">
-                    <div class="mini-book-pages"></div>
-                    <div class="mini-book-front cover-theme-psych">
-                      <span class="book-meta-tag">Psychology</span>
-                      <div class="book-title-preview" style="font-size:1rem;">The Principles of Psychology</div>
-                      <div class="book-author-preview" style="font-size:0.82rem;">William James</div>
-                    </div>
-                  </div>
-                </div>
-                <h3 class="book-card-title">The Principles of Psychology</h3>
-                <p class="book-card-author">William James • 1890</p>
-                <div class="book-card-actions">
-                  <a href="book-details.html?id=psych-01" class="btn btn-sm">Details</a>
-                  <a href="reading-room.html?id=psych-01" class="btn btn-glow btn-sm">Read</a>
-                </div>
+                <div class="mini-book-stage"><div class="mini-book"><div class="mini-book-pages"></div><div class="mini-book-front cover-theme-life"><span class="book-meta-tag">Lifestyle</span><div class="book-title-preview" style="font-size:0.96rem;">On the Shortness of Life</div><div class="book-author-preview" style="font-size:0.78rem;">Seneca</div></div></div></div>
+                <h3 class="book-card-title">On the Shortness of Life</h3>
+                <p class="book-card-author">Seneca • c. 49 CE</p>
+                <div class="book-card-actions"><a href="book-details.html?id=life-11" class="btn btn-sm">Details</a><a href="reading-room.html?id=life-11" class="btn btn-glow btn-sm">Read</a></div>
               </div>
             </article>
 
             <article class="book-card-3d">
               <div class="book-card-inner">
-                <div class="mini-book-stage">
-                  <div class="mini-book">
-                    <div class="mini-book-pages"></div>
-                    <div class="mini-book-front cover-theme-finance">
-                      <span class="book-meta-tag">Money &amp; Finance</span>
-                      <div class="book-title-preview" style="font-size:1rem;">The Wealth of Nations</div>
-                      <div class="book-author-preview" style="font-size:0.82rem;">Adam Smith</div>
-                    </div>
-                  </div>
-                </div>
-                <h3 class="book-card-title">The Wealth of Nations</h3>
-                <p class="book-card-author">Adam Smith • 1776</p>
-                <div class="book-card-actions">
-                  <a href="book-details.html?id=money-03" class="btn btn-sm">Details</a>
-                  <a href="reading-room.html?id=money-03" class="btn btn-glow btn-sm">Read</a>
-                </div>
+                <div class="mini-book-stage"><div class="mini-book"><div class="mini-book-pages"></div><div class="mini-book-front cover-theme-finance"><span class="book-meta-tag">Money &amp; Finance</span><div class="book-title-preview" style="font-size:0.96rem;">Madness of Crowds</div><div class="book-author-preview" style="font-size:0.78rem;">Charles Mackay</div></div></div></div>
+                <h3 class="book-card-title">Extraordinary Popular Delusions</h3>
+                <p class="book-card-author">Charles Mackay • 1841</p>
+                <div class="book-card-actions"><a href="book-details.html?id=money-11" class="btn btn-sm">Details</a><a href="reading-room.html?id=money-11" class="btn btn-glow btn-sm">Read</a></div>
               </div>
             </article>
 
             <article class="book-card-3d">
               <div class="book-card-inner">
-                <div class="mini-book-stage">
-                  <div class="mini-book">
-                    <div class="mini-book-pages"></div>
-                    <div class="mini-book-front cover-theme-life">
-                      <span class="book-meta-tag">Lifestyle</span>
-                      <div class="book-title-preview" style="font-size:1rem;">Meditations</div>
-                      <div class="book-author-preview" style="font-size:0.82rem;">Marcus Aurelius</div>
-                    </div>
-                  </div>
-                </div>
-                <h3 class="book-card-title">Meditations</h3>
-                <p class="book-card-author">Marcus Aurelius • c. 180 CE</p>
-                <div class="book-card-actions">
-                  <a href="book-details.html?id=life-04" class="btn btn-sm">Details</a>
-                  <a href="reading-room.html?id=life-04" class="btn btn-glow btn-sm">Read</a>
-                </div>
+                <div class="mini-book-stage"><div class="mini-book"><div class="mini-book-pages"></div><div class="mini-book-front cover-theme-psych"><span class="book-meta-tag">Psychology</span><div class="book-title-preview" style="font-size:0.96rem;">Expression of Emotions</div><div class="book-author-preview" style="font-size:0.78rem;">Charles Darwin</div></div></div></div>
+                <h3 class="book-card-title">Expression of the Emotions</h3>
+                <p class="book-card-author">Charles Darwin • 1872</p>
+                <div class="book-card-actions"><a href="book-details.html?id=psych-11" class="btn btn-sm">Details</a><a href="reading-room.html?id=psych-11" class="btn btn-glow btn-sm">Read</a></div>
               </div>
             </article>
 
             <article class="book-card-3d">
               <div class="book-card-inner">
-                <div class="mini-book-stage">
-                  <div class="mini-book">
-                    <div class="mini-book-pages"></div>
-                    <div class="mini-book-front cover-theme-edu">
-                      <span class="book-meta-tag">Education</span>
-                      <div class="book-title-preview" style="font-size:1rem;">Democracy and Education</div>
-                      <div class="book-author-preview" style="font-size:0.82rem;">John Dewey</div>
-                    </div>
-                  </div>
-                </div>
-                <h3 class="book-card-title">Democracy and Education</h3>
-                <p class="book-card-author">John Dewey • 1916</p>
-                <div class="book-card-actions">
-                  <a href="book-details.html?id=edu-01" class="btn btn-sm">Details</a>
-                  <a href="reading-room.html?id=edu-01" class="btn btn-glow btn-sm">Read</a>
-                </div>
+                <div class="mini-book-stage"><div class="mini-book"><div class="mini-book-pages"></div><div class="mini-book-front cover-theme-edu"><span class="book-meta-tag">Education</span><div class="book-title-preview" style="font-size:0.96rem;">The Republic</div><div class="book-author-preview" style="font-size:0.78rem;">Plato</div></div></div></div>
+                <h3 class="book-card-title">The Republic</h3>
+                <p class="book-card-author">Plato • c. 375 BCE</p>
+                <div class="book-card-actions"><a href="book-details.html?id=edu-11" class="btn btn-sm">Details</a><a href="reading-room.html?id=edu-11" class="btn btn-glow btn-sm">Read</a></div>
               </div>
             </article>
           </div>
           <div class="bookshelf-ledge" aria-hidden="true"></div>
         </section>
 
-        <section class="section" data-reveal aria-labelledby="categories-heading">
-          <div class="section-header">
-            <h2 id="categories-heading">Popular Library Galleries</h2>
-            <p class="section-subtitle">Seven curated wings uniting global classics with Indian &amp; Maratha historical archives.</p>
-          </div>
-
-          <div class="category-grid">
-            <a href="shivaji.html" class="category-card category-card-accent">
-              <span class="book-meta-tag">Dedicated Archive</span>
-              <h3 style="margin:0.4rem 0;">Chhatrapati Shivaji Maharaj</h3>
-              <p style="font-size:0.88rem;">Swarajya, Sahyadri forts, Ashta Pradhan Mandal, and maritime vision.</p>
-            </a>
-            <a href="maratha-empire.html" class="category-card category-card-accent">
-              <span class="book-meta-tag">Historical Wing</span>
-              <h3 style="margin:0.4rem 0;">Maratha Empire</h3>
-              <p style="font-size:0.88rem;">Rise of Maratha power, Peshwa administration, diplomacy, and forts.</p>
-            </a>
-            <a href="indian-history.html" class="category-card category-card-accent">
-              <span class="book-meta-tag">Historical Wing</span>
-              <h3 style="margin:0.4rem 0;">History of India</h3>
-              <p style="font-size:0.88rem;">Ancient, Deccan, Medieval, Economic, and Independence-era studies.</p>
-            </a>
-            <a href="psychology.html" class="category-card">
-              <span class="book-meta-tag">Mind &amp; Behavior</span>
-              <h3 style="margin:0.4rem 0;">Psychology</h3>
-              <p style="font-size:0.88rem;">Habit, perception, dreams, and social psychology classics.</p>
-            </a>
-            <a href="money.html" class="category-card">
-              <span class="book-meta-tag">Economics</span>
-              <h3 style="margin:0.4rem 0;">Money &amp; Finance</h3>
-              <p style="font-size:0.88rem;">Thrift, wealth principles, banking, and economic thought.</p>
-            </a>
-            <a href="education.html" class="category-card">
-              <span class="book-meta-tag">Pedagogy</span>
-              <h3 style="margin:0.4rem 0;">Education</h3>
-              <p style="font-size:0.88rem;">Montessori, Dewey, Locke, and foundational learning philosophies.</p>
-            </a>
-            <a href="lifestyle.html" class="category-card">
-              <span class="book-meta-tag">Self-Mastery</span>
-              <h3 style="margin:0.4rem 0;">Lifestyle</h3>
-              <p style="font-size:0.88rem;">Stoicism, daily discipline, self-reliance, and clarity of thought.</p>
-            </a>
-          </div>
-        </section>
-
+        <!-- 4. SAHYADRI HISTORICAL BANNER & TIMELINE -->
         <section class="section" data-reveal aria-labelledby="history-heading">
-          <div class="glass-panel">
-            <span class="page-hero-tag">Sahyadri &amp; Indian Historical Archive</span>
+          <div class="glass-panel sahyadri-banner">
+            <span class="page-hero-tag">Sahyadri &amp; Indian Heritage</span>
             <h2 id="history-heading">Chronicles of Swarajya &amp; Indian History</h2>
-            <p style="margin-top:0.5rem;">
-              Our historical wing distinguishes documented primary evidence from folklore and highlights colonial-era
-              perspectives in older texts.
+            <p style="margin-top:0.5rem; max-width:680px;">
+              Built with historical discipline: distinguishing primary 17th-century records from folklore and noting colonial-era framing.
             </p>
 
             <div class="timeline">
               <div class="timeline-item">
                 <div class="timeline-year">1630 — Shivneri Fort</div>
-                <p>Birth of Chhatrapati Shivaji Maharaj, whose early upbringing under Rajmata Jijabai shaped the vision of Swarajya.</p>
+                <p>Birth of Chhatrapati Shivaji Maharaj, whose early mentorship under Rajmata Jijabai shaped the vision of Swarajya.</p>
               </div>
               <div class="timeline-item">
-                <div class="timeline-year">1646–1674 — Rise of Sahyadri Forts &amp; Raigad Coronation</div>
-                <p>Establishment of administrative governance (Ashta Pradhan Mandal), coastal naval forts, and coronation at Raigad Fort in 1674.</p>
+                <div class="timeline-year">1674 — Coronation at Raigad Fort</div>
+                <p>Formalization of the Ashta Pradhan Mandal, fort governance, and coastal naval sovereignty along the Konkan coast.</p>
               </div>
               <div class="timeline-item">
-                <div class="timeline-year">18th Century — Expansion of the Maratha Empire</div>
-                <p>Maratha Confederacy expands across the Indian subcontinent, studied in works by M.G. Ranade and S.N. Sen.</p>
+                <div class="timeline-year">18th Century — Maratha Confederacy</div>
+                <p>Pan-Indian expansion, administrative evolution, and recovery led by Peshwa Madhavrao I and Mahadji Shinde.</p>
               </div>
             </div>
 
             <div style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
-              <a href="shivaji.html" class="btn btn-glow">Explore Shivaji Maharaj Wing</a>
+              <a href="shivaji.html" class="btn btn-glow">Open Shivaji Maharaj Archive</a>
               <a href="maratha-empire.html" class="btn">Maratha Empire</a>
               <a href="indian-history.html" class="btn">History of India</a>
             </div>
           </div>
         </section>
 
-        <section class="section" data-reveal aria-labelledby="recent-heading">
-          <div class="section-header">
-            <h2 id="recent-heading">Recently Added to the Archive</h2>
-            <p class="section-subtitle">Newly cataloged public-domain and verified historical editions.</p>
-          </div>
-
-          <div class="book-grid">
-            <article class="book-card-3d">
-              <div class="book-card-inner">
-                <span class="book-meta-tag">Maratha Empire</span>
-                <h3 class="book-card-title">Rise of the Maratha Power</h3>
-                <p class="book-card-author">Justice M.G. Ranade • 1900</p>
-                <p style="font-size:0.86rem; margin-bottom:1rem;">A foundational Indian historical response examining the social and moral roots of Maratha rule.</p>
-                <div class="book-card-actions">
-                  <a href="maratha-empire.html" class="btn btn-sm">Open Wing</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="book-card-3d">
-              <div class="book-card-inner">
-                <span class="book-meta-tag">History of India</span>
-                <h3 class="book-card-title">Poverty and Un-British Rule in India</h3>
-                <p class="book-card-author">Dadabhai Naoroji • 1901</p>
-                <p style="font-size:0.86rem; margin-bottom:1rem;">Landmark economic analysis articulating the Drain of Wealth theory during British rule.</p>
-                <div class="book-card-actions">
-                  <a href="indian-history.html" class="btn btn-sm">Open Wing</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="book-card-3d">
-              <div class="book-card-inner">
-                <span class="book-meta-tag">Education</span>
-                <h3 class="book-card-title">The Montessori Method</h3>
-                <p class="book-card-author">Maria Montessori • 1912</p>
-                <p style="font-size:0.86rem; margin-bottom:1rem;">Scientific pedagogy centered on child-led exploration and prepared learning environments.</p>
-                <div class="book-card-actions">
-                  <a href="education.html" class="btn btn-sm">Open Wing</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="book-card-3d">
-              <div class="book-card-inner">
-                <span class="book-meta-tag">Lifestyle</span>
-                <h3 class="book-card-title">How to Live on 24 Hours a Day</h3>
-                <p class="book-card-author">Arnold Bennett • 1908</p>
-                <p style="font-size:0.86rem; margin-bottom:1rem;">A sharp, practical guide to reclaiming focus and building daily intellectual habits.</p>
-                <div class="book-card-actions">
-                  <a href="lifestyle.html" class="btn btn-sm">Open Wing</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="section" data-reveal aria-labelledby="authors-heading">
-          <div class="section-header">
-            <h2 id="authors-heading">Featured Scholars &amp; Authors</h2>
-            <p class="section-subtitle">Historians, philosophers, economists, and educators preserved in our catalog.</p>
-          </div>
-
-          <div class="author-grid">
-            <article class="author-card">
-              <div class="author-initials">JS</div>
-              <h3>Jadunath Sarkar</h3>
-              <p style="font-size:0.86rem;">Archival historian of Chhatrapati Shivaji Maharaj and 17th-century India.</p>
-            </article>
-            <article class="author-card">
-              <div class="author-initials">MR</div>
-              <h3>M.G. Ranade</h3>
-              <p style="font-size:0.86rem;">Scholar and jurist who analyzed the institutional rise of Maratha power.</p>
-            </article>
-            <article class="author-card">
-              <div class="author-initials">WJ</div>
-              <h3>William James</h3>
-              <p style="font-size:0.86rem;">Pioneer of modern psychology and practical philosophy of habit.</p>
-            </article>
-            <article class="author-card">
-              <div class="author-initials">AS</div>
-              <h3>Adam Smith</h3>
-              <p style="font-size:0.86rem;">Foundational thinker in classical economics and wealth production.</p>
-            </article>
-          </div>
-        </section>
-
+        <!-- 5. DISCOVER YOUR NEXT BOOK -->
         <section class="section" data-reveal aria-labelledby="discover-heading">
           <div class="glass-panel">
-            <span class="page-hero-tag">Reading Recommendations</span>
-            <h2 id="discover-heading">Discover Your Next Book</h2>
-            <p style="margin-top:0.4rem;">Choose what you feel like exploring today:</p>
-
-            <div class="mood-buttons" role="group" aria-label="Choose a reading mood">
+            <span class="page-hero-tag">Curated Recommendations</span>
+            <h2 id="discover-heading">Discover Your Next Read</h2>
+            <p style="margin-top:0.35rem;">Select a mood to pull a verified classic from SAHYAGRANTH:</p>
+            <div class="mood-buttons" role="group" aria-label="Reading moods">
               <button class="btn" type="button" data-mood="history" aria-pressed="true">Maratha &amp; Indian History</button>
               <button class="btn" type="button" data-mood="mind" aria-pressed="false">Understand the Mind</button>
               <button class="btn" type="button" data-mood="wealth" aria-pressed="false">Financial Wisdom</button>
               <button class="btn" type="button" data-mood="discipline" aria-pressed="false">Daily Discipline</button>
               <button class="btn" type="button" data-mood="learning" aria-pressed="false">Art of Learning</button>
             </div>
-
             <div id="discover-output" class="recommendation-result" aria-live="polite">
               <h3>Shivaji and His Times — Jadunath Sarkar (1919)</h3>
-              <p style="margin: 0.5rem 0 1rem;">
-                A landmark archival study of Chhatrapati Shivaji Maharaj's statecraft, forts, and administration.
-              </p>
-              <a href="shivaji.html" class="btn btn-glow">Visit Shivaji Maharaj Collection</a>
+              <p style="margin: 0.5rem 0 1rem;">A landmark archival study of Chhatrapati Shivaji Maharaj's statecraft, forts, and administration.</p>
+              <a href="shivaji.html" class="btn btn-glow">Visit Shivaji Maharaj Archive</a>
             </div>
           </div>
         </section>
@@ -375,6 +264,8 @@
     </div>
   </div>
 
+  <script src="js/books.js"></script>
+  <script src="js/storage.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/main.js"></script>
   <script src="js/animations.js"></script>

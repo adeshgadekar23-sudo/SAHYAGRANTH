@@ -28,7 +28,7 @@
           </button>
           <a href="index.html" class="brand-link">
             
-            <span class="brand-text" data-i18n="brand">Sahyagranth</span>
+            <span class="brand-text" data-i18n="brand">SAHYAGRANTH</span>
           </a>
         </div>
 
@@ -147,7 +147,7 @@
       <footer class="site-footer">
         <div class="footer-grid">
           <div>
-            <h3>Sahyagranth</h3>
+            <h3>SAHYAGRANTH</h3>
             <p style="font-size:0.88rem; margin-top:0.5rem;">
               A digital sanctuary for verified public-domain literature, Indian &amp; Maratha history,
               and modern library management.
@@ -291,5 +291,131 @@
     const langScript = document.createElement("script");
     langScript.src = "js/languages.js";
     document.body.appendChild(langScript);
+  }
+})();
+
+/* ==========================================================================
+   SAHYAGRANTH — DUAL THEME SWITCHER, CTRL+K SPOTLIGHT & WIDESCREEN HOME
+   ========================================================================== */
+(function initSAHYAGRANTHUpgrades() {
+  "use strict";
+
+  // Collapse sidebar by default on Home for clean widescreen editorial feel
+  if (document.body.dataset.page === "home" && window.innerWidth > 1120) {
+    document.body.classList.add("sidebar-collapsed");
+    const toggleBtn = document.getElementById("sidebar-toggle-btn");
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+  }
+
+  // Inject Theme Toggle & Ctrl+K Search Button into Navbar
+  const navRight = document.querySelector(".navbar-right");
+  if (navRight) {
+    const spotlightBtn = document.createElement("button");
+    spotlightBtn.id = "open-spotlight-btn";
+    spotlightBtn.type = "button";
+    spotlightBtn.className = "btn btn-sm";
+    spotlightBtn.style.padding = "0.42rem 0.7rem";
+    spotlightBtn.innerHTML = 'Search <kbd style="opacity:0.75;font-size:0.72rem;margin-left:4px;">Ctrl+K</kbd>';
+
+    const themeBtn = document.createElement("button");
+    themeBtn.id = "site-theme-toggle";
+    themeBtn.type = "button";
+    themeBtn.className = "icon-btn";
+    themeBtn.title = "Switch Dark / Warm Ivory Light Theme";
+    themeBtn.setAttribute("aria-label", "Toggle dark or light theme");
+
+    navRight.prepend(themeBtn);
+    navRight.prepend(spotlightBtn);
+
+    // Apply saved site theme
+    const THEME_KEY = "sahyagranth_theme";
+    function applySiteTheme(theme) {
+      document.body.dataset.siteTheme = theme;
+      themeBtn.innerHTML = theme === "light" ? "&#9790;" : "&#9728;";
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    }
+
+    const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+    applySiteTheme(savedTheme);
+
+    themeBtn.addEventListener("click", () => {
+      const next = document.body.dataset.siteTheme === "light" ? "dark" : "light";
+      applySiteTheme(next);
+    });
+
+    // Inject Ctrl+K Spotlight Modal
+    const modal = document.createElement("div");
+    modal.id = "spotlight-modal";
+    modal.className = "modal-overlay";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.innerHTML = `
+      <div class="modal-dialog spotlight-dialog">
+        <div class="modal-header" style="margin-bottom:0.75rem;">
+          <h2 style="font-size:1.05rem;">Quick Jump — SAHYAGRANTH</h2>
+          <button id="close-spotlight-btn" class="icon-btn" type="button" aria-label="Close quick search">&times;</button>
+        </div>
+        <input id="spotlight-input" class="filter-input" type="search" placeholder="Type any book title, author, or page (e.g., Shivaji, Freud, Admin)..." />
+        <ul id="spotlight-results" class="spotlight-results"></ul>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const input = document.getElementById("spotlight-input");
+    const resultsList = document.getElementById("spotlight-results");
+
+    const quickPages = [
+      { label: "Explore All 84 Books", meta: "Catalog", href: "explore.html" },
+      { label: "Chhatrapati Shivaji Maharaj", meta: "Wing", href: "shivaji.html" },
+      { label: "Maratha Empire", meta: "Wing", href: "maratha-empire.html" },
+      { label: "History of India", meta: "Wing", href: "indian-history.html" },
+      { label: "Online Reading Room", meta: "Reader", href: "reading-room.html" },
+      { label: "Member Dashboard", meta: "Loans", href: "dashboard.html" },
+      { label: "Admin Dashboard", meta: "Admin", href: "admin.html" }
+    ];
+
+    function renderSpotlight(query) {
+      const q = (query || "").trim().toLowerCase();
+      const books = (window.GCLStorage ? window.GCLStorage.getAllBooks() : window.GCL_DEFAULT_BOOKS || []);
+      const bookHits = q
+        ? books
+            .filter((b) => `${b.title} ${b.author} ${b.categoryLabel}`.toLowerCase().includes(q))
+            .slice(0, 7)
+            .map((b) => ({ label: b.title, meta: b.author, href: `book-details.html?id=${encodeURIComponent(b.id)}` }))
+        : [];
+      const pageHits = quickPages.filter((p) => !q || p.label.toLowerCase().includes(q));
+      const combined = [...bookHits, ...pageHits].slice(0, 9);
+
+      resultsList.innerHTML = combined.length
+        ? combined
+            .map((item) => `<li><a href="${item.href}"><span>${item.label}</span><span class="badge">${item.meta}</span></a></li>`)
+            .join("")
+        : `<li style="padding:0.75rem;color:var(--color-parchment-muted);">No matching books or pages.</li>`;
+    }
+
+    function openSpotlight() {
+      modal.classList.add("open");
+      input.value = "";
+      renderSpotlight("");
+      setTimeout(() => input.focus(), 40);
+    }
+
+    function closeSpotlight() {
+      modal.classList.remove("open");
+    }
+
+    spotlightBtn.addEventListener("click", openSpotlight);
+    document.getElementById("close-spotlight-btn").addEventListener("click", closeSpotlight);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeSpotlight(); });
+    input.addEventListener("input", () => renderSpotlight(input.value));
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openSpotlight();
+      } else if (e.key === "Escape") {
+        closeSpotlight();
+      }
+    });
   }
 })();

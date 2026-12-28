@@ -1,4 +1,4 @@
-# Sahyagranth
+# SAHYAGRANTH
 
 **Created & Designed by Adesh Gadekar**
 
